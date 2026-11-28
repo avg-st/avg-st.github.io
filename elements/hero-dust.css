@@ -1,0 +1,10 @@
+.hero-eyebrow,.home-title,.hero-description { position:relative; }
+.dust-copy { display:block; }
+.home .hero-eyebrow > .dust-copy { display:flex; flex-wrap:inherit; gap:inherit; width:100%; color:inherit; letter-spacing:inherit; }
+.dust-waiting > .dust-copy { opacity:0; }
+.dust-active > .dust-copy { opacity:var(--dust-copy-opacity,0); }
+.hero-dust-canvas { position:absolute; left:-160px; top:-160px; max-width:none; mask-image:none; -webkit-mask-image:none; pointer-events:none; user-select:none; }
+@media(prefers-reduced-motion:reduce) {
+  .dust-active > .dust-copy,.dust-waiting > .dust-copy { opacity:1; }
+  .hero-dust-canvas { display:none; }
+}

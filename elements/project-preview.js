@@ -208,8 +208,8 @@
     if (dialog.open) return
     active = card
     heading.textContent = card.querySelector('h3').textContent
-    image.src = card.querySelector('img').src
-    image.alt = heading.textContent + ' — application design screens'
+    image.src = card.querySelector('img').dataset.previewSrc || card.querySelector('img').src
+    image.alt = window.PortfolioI18n?.t('{name} preview',{name:heading.textContent}) || heading.textContent
     dialog.showModal()
     document.documentElement.classList.add('project-preview-open')
   }

@@ -1,0 +1,13 @@
+/* Translations may be longer than their English source. Keep all copy readable. */
+html:lang(ru) .home .home-title,html:lang(es) .home .home-title {
+  font-size:clamp(38px,4.5vw,68px);overflow-wrap:anywhere;
+}
+html:lang(ru) .hero-eyebrow,html:lang(es) .hero-eyebrow { flex-wrap:wrap; }
+html:lang(ru) .hero-planet-caption,html:lang(es) .hero-planet-caption { letter-spacing:1px; }
+.hero-actions { flex-wrap:wrap; }
+.skills-name { min-width:0; overflow-wrap:anywhere; }
+.pedestal-spec-value { overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  html:lang(ru) .home .home-title,html:lang(es) .home .home-title { font-size:clamp(32px,8.5vw,50px); }
+  html:lang(ru) .scroll-effect-title,html:lang(es) .scroll-effect-title { overflow-wrap:anywhere; }
+}

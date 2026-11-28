@@ -240,7 +240,7 @@ const initPedestal = () => {
   const pmremGenerator = new THREE.PMREMGenerator(renderer)
   scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture
 
-  let autoRotate = !reduceMotion
+  let autoRotate = !reduceMotion && !document.documentElement.classList.contains('reading-mode')
   let isDragging = false
   let lastPointer = { x: 0, y: 0 }
   let velX = 0
@@ -364,7 +364,9 @@ const initPedestal = () => {
   const renderInfo = model => {
     infoCategory.textContent = model.category
     infoTitle.textContent = model.name
-    infoDesc.textContent = model.description
+    const language=window.PortfolioI18n?.language||'en'
+    const translated=window.PortfolioModelTranslations?.[model.id]
+    infoDesc.textContent = language==='en'||!translated?model.description:translated[language==='ru'?0:1]
 
     infoSpecs.innerHTML = model.specs
       .map(spec => `<div class="pedestal-spec"><span class="pedestal-spec-label">${spec.label}</span><span class="pedestal-spec-value">${spec.value}</span></div>`)
@@ -488,6 +490,17 @@ const initPedestal = () => {
   }
 
   canvas.addEventListener('pointerup', endDrag)
+  canvas.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(event.key))return
+    event.preventDefault();event.stopPropagation();needsRender=true
+    if(['+','=','-'].includes(event.key))targetZoom=Math.min(7.2,Math.max(2.6,targetZoom+(event.key==='-'?.3:-.3)))
+    else {
+      velX=velY=0
+      qY.setFromAxisAngle(axisY,event.key==='ArrowLeft'?-.15:event.key==='ArrowRight'?.15:0)
+      qX.setFromAxisAngle(axisX,event.key==='ArrowUp'?-.15:event.key==='ArrowDown'?.15:0)
+      modelPivot.quaternion.premultiply(qY).premultiply(qX).normalize()
+    }
+  })
   canvas.addEventListener('pointercancel', endDrag)
   canvas.addEventListener('lostpointercapture', endDrag)
 
@@ -596,6 +609,7 @@ const initPedestal = () => {
     needsRender = false
   }
 
+  document.addEventListener('portfolio-language-change',()=>renderInfo(MODELS.find(model=>model.id===activeModelId)))
   selectModel(activeModelId)
   animate()
 }

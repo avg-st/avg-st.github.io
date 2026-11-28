@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toggle && nav) {
       toggle.addEventListener('click', () => {
         nav.classList.toggle('show');
+        toggle.setAttribute('aria-expanded',String(nav.classList.contains('show')));
       });
     }
   };
@@ -25,13 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const navMenu = document.getElementById('nav-menu');
     navMenu.classList.remove('show');
+    document.getElementById('nav-toggle').setAttribute('aria-expanded','false');
   }
 
   navLink.forEach((n) => n.addEventListener('click', linkAction));
 
   // === ScrollReveal анимации (из script.js) ===
   const reduceRevealMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sr = document.documentElement.classList.contains('depth-enabled') ? { reveal() {} } : ScrollReveal({
+  const sr = document.documentElement.classList.contains('depth-enabled') || document.documentElement.classList.contains('reading-mode') ? { reveal() {} } : ScrollReveal({
     origin: 'top',
     distance: reduceRevealMotion ? '0px' : '80px',
     duration: reduceRevealMotion ? 0 : 2000,
@@ -57,7 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
   sr.reveal('.hero-description', { delay: 150 });
   sr.reveal('.hero-secondary', { delay: 200 });
   sr.reveal('.hero-stack', { delay: 250 });
-  sr.reveal('.hero-footer', { delay: 300 });
   sr.reveal('.hero-art', { distance: '0px', delay: 200 });
   sr.reveal('.about-container > .container', { distance: '0px' });
   sr.reveal('.ribbon-showcase-frame', { distance: '0px' });
@@ -71,13 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
   Vue.component('card', {
     template: `
       <div class="card-wrap"
-        @mousemove="handleMouseMove"
-        @mouseenter="handleMouseEnter"
-        @mouseleave="handleMouseLeave"
+        :class="{'is-pointer-over':isPointerOver}"
         ref="card">
         <div class="card"
           :style="cardStyle">
-          <div class="card-bg" :style="[cardBgTransform, cardBgImage]"></div>
+          <div class="card-bg" role="img" aria-label="Portrait of Pavel Avgust" :style="[cardBgTransform, cardBgImage]"></div>
           <div class="card-info">
             <slot name="header"></slot>
             <slot name="content"></slot>
@@ -85,23 +84,49 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>`,
     mounted() {
-      this.width = this.$refs.card.offsetWidth;
-      this.height = this.$refs.card.offsetHeight;
+      this._tiltFrame=0;this._pointer=null;
+      this._onFlight=()=>{
+        const scene=this.$el.closest('.depth-scene');
+        const visible=!document.hidden&&(!scene||(scene.style.visibility!=='hidden'&&Number(scene.style.opacity||1)>.15));
+        const bounds=this.$el.getBoundingClientRect();
+        this.isPointerOver=window.PortfolioMotion.cardContainsPointer(bounds,this._pointer,visible);
+        const target=window.PortfolioMotion.cardTilt(bounds,this._pointer,visible);
+        this.targetMouseX=target.x;this.targetMouseY=target.y;this.animateTilt();
+      };
+      this._onPointerOut=e=>{if(e.relatedTarget===null)this.handleMouseLeave();};
+      // Scene transforms/inert can produce pointerleave without any mouse movement.
+      // Track the physical pointer independently and re-evaluate the live card bounds.
+      window.addEventListener('pointermove',this.handleMouseMove,{passive:true});
+      window.addEventListener('pointerout',this._onPointerOut);
+      window.addEventListener('pointercancel',this.handleMouseLeave);
+      window.addEventListener('blur',this.handleMouseLeave);
+      document.addEventListener('portfolio-flight',this._onFlight);
+      window.addEventListener('resize',this.handleMouseLeave);
+      document.addEventListener('visibilitychange',this.handleMouseLeave);
+    },
+    beforeDestroy() {
+      cancelAnimationFrame(this._tiltFrame);
+      window.removeEventListener('pointermove',this.handleMouseMove);
+      window.removeEventListener('pointerout',this._onPointerOut);
+      window.removeEventListener('pointercancel',this.handleMouseLeave);
+      window.removeEventListener('blur',this.handleMouseLeave);
+      document.removeEventListener('portfolio-flight',this._onFlight);
+      window.removeEventListener('resize',this.handleMouseLeave);
+      document.removeEventListener('visibilitychange',this.handleMouseLeave);
     },
     props: ['dataImage'],
     data: () => ({
-      width: 0,
-      height: 0,
       mouseX: 0,
       mouseY: 0,
-      mouseLeaveDelay: null,
+      targetMouseX:0,targetMouseY:0,
+      isPointerOver:false,
     }),
     computed: {
       mousePX() {
-        return this.mouseX / this.width;
+        return Number.isFinite(this.mouseX)?Math.max(-.5,Math.min(.5,this.mouseX)):0;
       },
       mousePY() {
-        return this.mouseY / this.height;
+        return Number.isFinite(this.mouseY)?Math.max(-.5,Math.min(.5,this.mouseY)):0;
       },
       cardStyle() {
         const rX = this.mousePX * 30;
@@ -125,20 +150,26 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     methods: {
       handleMouseMove(e) {
-        const bounds = this.$el.getBoundingClientRect();
-        this.width = Math.max(1, bounds.width);
-        this.height = Math.max(1, bounds.height);
-        this.mouseX = Math.max(-.5, Math.min(.5, (e.clientX - bounds.left) / this.width - .5)) * this.width;
-        this.mouseY = Math.max(-.5, Math.min(.5, (e.clientY - bounds.top) / this.height - .5)) * this.height;
+        if(e.pointerType==='touch')return;
+        this._pointer=e.target?.closest?.('.l-header,dialog[open]')?null:{x:e.clientX,y:e.clientY};
+        this._onFlight();
       },
-      handleMouseEnter() {
-        clearTimeout(this.mouseLeaveDelay);
+      animateTilt() {
+        if(this._tiltFrame)return;
+        let previous=null;
+        const step=now=>{
+          this._tiltFrame=0;
+          const dt=previous===null||!Number.isFinite(now)?1/60:(now-previous)/1000;
+          previous=now;
+          const blend=window.PortfolioMotion.tiltBlend(dt,this.targetMouseX!==0||this.targetMouseY!==0);
+          this.mouseX+=(this.targetMouseX-this.mouseX)*blend;this.mouseY+=(this.targetMouseY-this.mouseY)*blend;
+          if(Math.abs(this.mouseX-this.targetMouseX)+Math.abs(this.mouseY-this.targetMouseY)>.0005)this._tiltFrame=requestAnimationFrame(step);
+        };
+        this._tiltFrame=requestAnimationFrame(step);
       },
       handleMouseLeave() {
-        this.mouseLeaveDelay = setTimeout(() => {
-          this.mouseX = 0;
-          this.mouseY = 0;
-        }, 1000);
+        this.isPointerOver=false;
+        this._pointer=null;this.targetMouseX=this.targetMouseY=0;this.animateTilt();
       },
     },
   });
@@ -166,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     prev.addEventListener('click', handleScrollPrev);
   }
 
-  {
+  if(!document.documentElement.classList.contains('reading-mode')) {
   // === Анимация футера (из background.js) ===
   const config = {
     theme: 'dark',

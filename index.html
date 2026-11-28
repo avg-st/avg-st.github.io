@@ -5,6 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AVG Dev. — Mobile App Development</title>
+    <meta name="description" content="Custom iOS and Android apps with React Native. Explore AVG Dev. projects, interactive 3D showcases, UI/UX design and business integrations.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="author" content="Pavel Avgust">
+    <link rel="canonical" href="https://avg-st.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AVG Dev.">
+    <meta property="og:title" content="AVG Dev. — Mobile App Development">
+    <meta property="og:description" content="Custom iOS and Android apps, UI/UX design and interactive 3D product showcases by Pavel Avgust.">
+    <meta property="og:url" content="https://avg-st.github.io/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://avg-st.github.io/assets/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aspen travel app interface preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AVG Dev. — Mobile App Development">
+    <meta name="twitter:description" content="Custom iOS and Android apps, UI/UX design and interactive 3D product showcases.">
+    <meta name="twitter:image" content="https://avg-st.github.io/assets/social-preview.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"WebSite","@id":"https://avg-st.github.io/#website","url":"https://avg-st.github.io/","name":"AVG Dev.","publisher":{"@id":"https://avg-st.github.io/#person"}},
+      {"@type":"Person","@id":"https://avg-st.github.io/#person","name":"Pavel Avgust","url":"https://avg-st.github.io/","jobTitle":"Mobile App Developer","sameAs":["https://www.facebook.com/pl.avgust/","https://www.linkedin.com/in/pavel-avgust/","https://github.com/avg-st"]},
+      {"@type":"WebPage","@id":"https://avg-st.github.io/#webpage","url":"https://avg-st.github.io/","name":"AVG Dev. — Mobile App Development","isPartOf":{"@id":"https://avg-st.github.io/#website"},"about":{"@id":"https://avg-st.github.io/#service"}},
+      {"@type":"Service","@id":"https://avg-st.github.io/#service","name":"Mobile App Development","serviceType":"React Native development, UI/UX design and business integrations","provider":{"@id":"https://avg-st.github.io/#person"}}
+    ]}
+    </script>
+    <script>document.documentElement.classList.toggle('reading-mode',new URLSearchParams(location.search).get('view')==='reading');</script>
     <link rel="icon" href="assets/avg-dev-mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css?v=project-edges-1">
     <link rel="stylesheet" href="elements/showcase.css?v=slider-width-fit-6">
@@ -14,6 +43,11 @@
     <link rel="stylesheet" href="elements/theme.css?v=5">
     <link rel="stylesheet" href="elements/hero-3d.css?v=weightless-2">
     <link rel="stylesheet" href="elements/hero-planet.css?v=1">
+    <link rel="stylesheet" href="elements/hero-dust.css?v=1">
+    <link rel="stylesheet" href="elements/hero-buttons.css?v=1">
+    <link rel="stylesheet" href="elements/hero-tags.css?v=1">
+    <link rel="stylesheet" href="elements/home-scroll-hint.css?v=1">
+    <script src="elements/motion-state.js" defer></script>
     <script src="elements/hero-3d.js" defer></script>
     <script type="importmap">
     {
@@ -24,6 +58,9 @@
     }
     </script>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'; } catch { document.documentElement.dataset.theme = 'dark'; }</script>
+    <script src="elements/translations.js" defer></script>
+    <script src="elements/i18n.js" defer></script>
+    <link rel="stylesheet" href="elements/i18n.css">
     <script src="elements/theme.js" defer></script>
     <script src="elements/project-preview.js" defer></script>
     <script src="elements/showcase.js?v=shopping-project-2" defer></script>
@@ -41,14 +78,24 @@
     <script src="EasePack.min.js"></script>
     <script src="vue.min.js"></script>
     <script src="scrollreveal.js"></script>
-    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('depth-enabled');</script>
+    <script>if (!document.documentElement.classList.contains('reading-mode') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('depth-enabled');</script>
     <link rel="stylesheet" href="elements/depth-scroll.css?v=1">
+    <link rel="stylesheet" href="elements/accessibility.css?v=1">
     <script src="main.js" defer></script>
     <script src="elements/depth-scroll.js?v=1" defer></script>
+    <script src="elements/hero-dust.js?v=1" defer></script>
+    <script src="elements/hero-tags.js?v=1" defer></script>
+    <script src="elements/home-scroll-hint.js?v=1" defer></script>
+    <script src="elements/accessibility.js" defer></script>
     <script type="module" src="elements/space-flight.js?v=1"></script>
 </head>
 
 <body>
+    <div class="accessibility-tools">
+        <a href="#home" class="skip-link">Skip to content</a>
+        <a href="?view=reading#home" id="reading-mode-link">Read without animations</a>
+    </div>
+    <noscript><style>#preloader{display:none!important}.l-main,.home-img{visibility:visible!important;opacity:1!important}.scroll-effect-container{--font-level:2}.scroll-effect-section,.scroll-effect-header{min-height:0!important}.scroll-effect-list{display:none}.scroll-effect-sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style></noscript>
     <!-- Лоадер -->
     <!-- Preloader -->
     <div id="preloader">
@@ -56,12 +103,11 @@
     </div>
 
     <div class="home-img">
-        <img src="linii.png" alt="image">
+        <img src="linii.png" alt="" aria-hidden="true" decoding="async">
     </div>
 
     <div id="large-header" class="large-header">
 
-        <h1 class="main-title"> <span class="thin"></span></h1>
 
         <header class="l-header">
             <nav class="nav bd-grid">
@@ -84,23 +130,41 @@
 
                 <button class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark theme"
                     title="Switch theme"><img src="assets/porcelain-switch.svg" alt="" width="84" height="43"></button>
-                <div class="nav-toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-menu" aria-expanded="false">
+                    <i class='bx bx-menu' aria-hidden="true"></i>
+                </button>
 
             </nav>
         </header>
 
         <main class="l-main">
-            <section class="home bd-grid" id="home">
+            <section class="home bd-grid" id="home" tabindex="-1">
                 <div class="home-data"><div class="hero-depth-data">
                         <p class="hero-eyebrow">AVG DEV <span>MOBILE APP DEVELOPMENT</span></p>
-                        <h1 class="home-title">Your App.<br>Your Brand.<br><span class="hero-gradient">Launched.</span>
+                        <h1 class="home-title"><span class="sr-only">Mobile app development. </span>Your App.<br>Your Brand.<br><span class="hero-gradient">Launched.</span>
                         </h1>
                         <p class="hero-description">Get a custom mobile app for your business — without hiring a
                             full-time developer. Fast. Reliable. Yours.</p>
-                        <div class="hero-actions"><a href="#work" class="button">See what we build</a><a
-                                href="https://avgust.zapier.app/" class="hero-secondary">Start your project</a></div>
+                        <div class="hero-actions">
+                            <a href="#work" class="button hero-cta">
+                                <svg class="hero-cta-frame" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <defs><linearGradient id="hero-cta-projects" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0"/><stop offset=".5"/><stop offset="1"/>
+                                    </linearGradient></defs>
+                                    <rect x="1" y="1" width="238" height="58" rx="8" pathLength="100" stroke="url(#hero-cta-projects)"/>
+                                </svg>
+                                <span class="hero-cta-label">See what we build</span>
+                            </a>
+                            <a href="https://www.facebook.com/pl.avgust/" class="hero-secondary hero-cta">
+                                <svg class="hero-cta-frame" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <defs><linearGradient id="hero-cta-contact" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0"/><stop offset=".5"/><stop offset="1"/>
+                                    </linearGradient></defs>
+                                    <rect x="1" y="1" width="238" height="58" rx="8" pathLength="100" stroke="url(#hero-cta-contact)"/>
+                                </svg>
+                                <span class="hero-cta-label">Start your project</span>
+                            </a>
+                        </div>
                         <div class="hero-stack"><span>React Native</span><span>TypeScript</span><span>iOS &amp;
                                 Android</span><span>AI-powered</span></div>
                 </div>
@@ -115,33 +179,31 @@
                 </div>
 
                         <div class="home-social">
-                            <a href="https://www.linkedin.com/in/pavel-avgust/" class="home-social-icon"><i
+                            <a href="https://www.linkedin.com/in/pavel-avgust/" class="home-social-icon" aria-label="LinkedIn"><i
                                     class='bx bxl-linkedin'></i></a>
-                            <a href="https://www.instagram.com/pavel.avg/" class="home-social-icon"><i
+                            <a href="https://www.instagram.com/pavel.avg/" class="home-social-icon" aria-label="Instagram"><i
                                     class='bx bxl-instagram'></i></a>
-                            <a href="https://github.com/avg-st" class="home-social-icon"><i
+                            <a href="https://github.com/avg-st" class="home-social-icon" aria-label="GitHub"><i
                                     class='bx bxl-github'></i></a>
                         </div>
-                        <div class="hero-footer"><span>YOUR BUSINESS. OUR EXPERTISE. ONE APP.</span><a href="#about">Why
-                                businesses choose AVG Dev.</a></div>
 
 
             </section>
 
-            <section class="about section" id="about">
+            <section class="about section" id="about" tabindex="-1">
                 <h2 class="section-title">About</h2>
 
                 <div class="about-container bd-grid">
                     <div id="app" class="container">
                         <card data-image="avatar.webp">
-                            <h1 slot="header">Pavel Avgust</h1>
+                            <h3 slot="header">Pavel Avgust</h3>
                             <p slot="content">App Developer</p>
                         </card>
                     </div>
 
 
                     <div>
-                        <h2 class="about-subtitle">Why AVG Dev.?</h2>
+                        <h3 class="about-subtitle">Why AVG Dev.?</h3>
                         <p class="about-text">You need a mobile app — but hiring a full-time developer means salary,
                             onboarding, management overhead, and months of delay. AVG Dev. is the smarter alternative.
                             I build production-ready mobile apps for businesses: clean, scalable, and delivered on time.
@@ -160,12 +222,12 @@
                     sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
             </section>
 
-            <section class="skills section" id="skills">
+            <section class="skills section" id="skills" tabindex="-1">
                 <h2 class="section-title">Services</h2>
 
                 <div class="skills-container bd-grid">
                     <div>
-                        <h2 class="skills-subtitle">What Your App Gets</h2>
+                        <h3 class="skills-subtitle">What Your App Gets</h3>
                         <p class="skills-text">Every app I build is cross-platform, pixel-perfect, and production-ready.
                             Your customers get a smooth native experience on both iOS and Android — no two separate
                             codebases, no double the cost. From beautiful UI to real-time data, push notifications,
@@ -173,7 +235,7 @@
 
                         <div class="skills-data">
                             <div class="skills-names">
-                                <i class='bx bxl-javascript skills-icon'></i>
+                                <i class='bx bxl-javascript skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Cross-platform iOS &amp; Android App</span>
                             </div>
 
@@ -186,7 +248,7 @@
 
                         <div class="skills-data">
                             <div class="skills-names">
-                                <i class='bx bxl-react skills-icon'></i>
+                                <i class='bx bxl-react skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Custom UI / UX Design &amp; Interface</span>
                             </div>
 
@@ -199,7 +261,7 @@
 
                         <div class="skills-data">
                             <div class="skills-names">
-                                <i class='bx bxl-html5 skills-icon'></i>
+                                <i class='bx bxl-html5 skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Backend &amp; API Integration</span>
                             </div>
 
@@ -212,7 +274,7 @@
 
                         <div class="skills-data">
                             <div class="skills-names">
-                                <i class='bx bxl-vuejs skills-icon'></i>
+                                <i class='bx bxl-vuejs skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Admin Panel &amp; CRM Dashboard</span>
                             </div>
 
@@ -225,7 +287,7 @@
 
                         <div class="skills-data">
                             <div class="skills-names">
-                                <i class='bx bxs-terminal skills-icon'></i>
+                                <i class='bx bxs-terminal skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">App Store &amp; Play Market Publishing</span>
                             </div>
 
@@ -238,7 +300,7 @@
 
                         <div class="skills-data">
                             <div class="skills-names">
-                                <i class='bx bx-bot skills-icon'></i>
+                                <i class='bx bx-bot skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">AI Features &amp; Smart Automation</span>
                             </div>
 
@@ -251,12 +313,12 @@
                     </div>
 
                     <div>
-                        <img src="work.webp" alt="image" class="skills-img">
+                        <img src="work.webp" alt="" class="skills-img" loading="lazy" decoding="async">
                     </div>
                 </div>
             </section>
 
-            <section class="work section" id="work">
+            <section class="work section" id="work" tabindex="-1">
                 <h2 class="section-title">Apps &amp; Solutions</h2>
 
 
@@ -264,7 +326,7 @@
                         <div class="project-grid">
                             <button class="project-filter-card" type="button" aria-label="View Bike Shopping App"
                                 aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img src="assets/projects/bike-transparent.png"
+                                <div class="project-filter-visual"><img src="assets/projects/thumbs/bike-transparent.png" data-preview-src="assets/projects/bike-transparent.png" width="1100" height="733" decoding="async"
                                         alt="" loading="lazy"></div>
                                 <div class="project-filter-content">
                                     <p class="project-filter-category">Mobile commerce</p>
@@ -273,7 +335,7 @@
                             </button>
                             <button class="project-filter-card" type="button" aria-label="View Aspen Travel App"
                                 aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img src="assets/projects/aspen-travel.png" alt=""
+                                <div class="project-filter-visual"><img src="assets/projects/thumbs/aspen-travel.png" data-preview-src="assets/projects/aspen-travel.png" width="1100" height="810" decoding="async" alt=""
                                         loading="lazy"></div>
                                 <div class="project-filter-content">
                                     <p class="project-filter-category">Travel &amp; discovery</p>
@@ -283,7 +345,7 @@
                             <button class="project-filter-card" type="button" aria-label="View Weather App"
                                 aria-haspopup="dialog">
                                 <div class="project-filter-visual"><img
-                                        src="assets/projects/weather-app-transparent.png" alt="" loading="lazy"></div>
+                                        src="assets/projects/thumbs/weather-app-transparent.png" data-preview-src="assets/projects/weather-app-transparent.png" width="1100" height="825" decoding="async" alt="" loading="lazy"></div>
                                 <div class="project-filter-content">
                                     <p class="project-filter-category">Weather &amp; forecasts</p>
                                     <h3 class="project-filter-heading">Weather App</h3>
@@ -291,7 +353,7 @@
                             </button>
                             <button class="project-filter-card" type="button" aria-label="View Task Management"
                                 aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img src="assets/projects/task-management.png" alt=""
+                                <div class="project-filter-visual"><img src="assets/projects/thumbs/task-management.png" data-preview-src="assets/projects/task-management.png" width="1100" height="791" decoding="async" alt=""
                                         loading="lazy"></div>
                                 <div class="project-filter-content">
                                     <p class="project-filter-category">Productivity</p>
@@ -312,19 +374,20 @@
                             </aside>
 
                             <div class="pedestal-panel pedestal-stage">
-                                <canvas class="pedestal-canvas" aria-label="Interactive 3D pedestal viewport"></canvas>
+                                <canvas class="pedestal-canvas" tabindex="0" role="img" aria-describedby="model-keyboard-help" aria-label="Interactive 3D pedestal viewport"></canvas>
+                                <p id="model-keyboard-help" class="sr-only">Use arrow keys to rotate, plus and minus to zoom.</p>
                                 <div class="pedestal-stage-top">
-                                    <span class="pedestal-hint"><i class='bx bx-move'></i> Drag to rotate · Scroll to
+                                    <span class="pedestal-hint"><i class='bx bx-move' aria-hidden="true"></i> Drag to rotate · Scroll to
                                         zoom</span>
                                     <div class="pedestal-controls">
                                         <button class="pedestal-control-btn is-active" type="button"
                                             data-pedestal-action="autorotate" aria-pressed="true"
                                             aria-label="Toggle auto-rotation">
-                                            <i class='bx bx-revision'></i> Auto
+                                            <i class='bx bx-revision' aria-hidden="true"></i> Auto
                                         </button>
                                         <button class="pedestal-control-btn" type="button" data-pedestal-action="reset"
                                             aria-label="Reset camera view">
-                                            <i class='bx bx-reset'></i> Reset
+                                            <i class='bx bx-reset' aria-hidden="true"></i> Reset
                                         </button>
                                     </div>
                                 </div>
@@ -346,10 +409,13 @@
                         </div>
                     </section>
 
+                    </section>
+                <section class="solutions-scene section" id="solutions" tabindex="-1">
+                    <h2 class="section-title">Development Solutions</h3>
                     <div class="work-container">
                         <div class="content2">
-                            <button id="prev" class="btn">
-                                <i class='bx bxs-chevron-left'></i>
+                            <button id="prev" class="btn" type="button" aria-label="Previous projects">
+                                <i class='bx bxs-chevron-left' aria-hidden="true"></i>
                             </button>
                             <div class="con-cards">
                                 <div class="card2">
@@ -358,9 +424,9 @@
                                         <img class="blur" src="1.webp" alt="">
                                     </div>
                                     <div class="con-text">
-                                        <h2>
+                                        <h3>
                                             Lead Management App
-                                        </h2>
+                                        </h3>
                                         <p>
                                             Your sales team stops losing leads. This app captures, tracks and routes
                                             every
@@ -376,9 +442,9 @@
                                         <img class="blur" src="2.webp" alt="">
                                     </div>
                                     <div class="con-text">
-                                        <h2>
+                                        <h3>
                                             CRM Analytics Dashboard
-                                        </h2>
+                                        </h3>
                                         <p>
                                             See your business performance at a glance. Interactive sales charts, deal
                                             tracking, automated alerts, and PDF reports — all in one app. Make
@@ -393,9 +459,9 @@
                                         <img class="blur" src="3.webp" alt="">
                                     </div>
                                     <div class="con-text">
-                                        <h2>
+                                        <h3>
                                             Content &amp; Marketing Platform
-                                        </h2>
+                                        </h3>
                                         <p>
                                             Publish, schedule and analyze your content without an agency. AI-generated
                                             posts,
@@ -410,9 +476,9 @@
                                         <img class="blur" src="4.webp" alt="">
                                     </div>
                                     <div class="con-text">
-                                        <h2>
+                                        <h3>
                                             Client Support App
-                                        </h2>
+                                        </h3>
                                         <p>
                                             Your customers get answers fast — your team stays organized. Smart ticket
                                             routing, real-time notifications, and feedback collection built in. Resolve
@@ -426,9 +492,9 @@
                                         <img class="blur" src="5.webp" alt="">
                                     </div>
                                     <div class="con-text">
-                                        <h2>
+                                        <h3>
                                             AI Chat for Your Business
-                                        </h2>
+                                        </h3>
                                         <p>
                                             A 24/7 AI assistant that answers questions, qualifies leads, and books
                                             appointments — embedded directly in your app or website. Powered by ChatGPT.
@@ -442,9 +508,9 @@
                                         <img class="blur" src="6.webp" alt="">
                                     </div>
                                     <div class="con-text">
-                                        <h2>
+                                        <h3>
                                             Business Operations Dashboard
-                                        </h2>
+                                        </h3>
                                         <p>
                                             One screen to run your whole operation. KPI monitoring, role-based access
                                             for
@@ -456,13 +522,13 @@
                                 </div>
                             </div>
                             <button id="next" class="btn" type="button" aria-label="Next projects">
-                                <i class='bx bxs-chevron-right'></i>
+                                <i class='bx bxs-chevron-right' aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
                 </section>
 
-                <section class="contact section" id="contact">
+                <section class="contact section" id="contact" tabindex="-1">
                     <!-- FAQ SECTION -->
                     <section class="faq-container">
                         <h2 class="section-title">Frequently Asked Questions</h2>
@@ -484,7 +550,7 @@
 
                         <!-- FAQ Items -->
                         <details class="faq-item" open>
-                            <summary class="faq-summary" role="button" aria-expanded="true">
+                            <summary class="faq-summary">
                                 How much does a mobile app cost?
                                 <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
                                     <use xlink:href="#expand-more" />
@@ -501,7 +567,7 @@
                         </details>
 
                         <details class="faq-item">
-                            <summary class="faq-summary" role="button" aria-expanded="false">
+                            <summary class="faq-summary">
                                 How long does it take to build an app?
                                 <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
                                     <use xlink:href="#expand-more" />
@@ -517,7 +583,7 @@
                         </details>
 
                         <details class="faq-item">
-                            <summary class="faq-summary" role="button" aria-expanded="false">
+                            <summary class="faq-summary">
                                 Do I need to prepare technical specs?
                                 <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
                                     <use xlink:href="#expand-more" />
@@ -535,7 +601,7 @@
                         </details>
 
                         <details class="faq-item">
-                            <summary class="faq-summary" role="button" aria-expanded="false">
+                            <summary class="faq-summary">
                                 What if I need changes or new features after launch?
                                 <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
                                     <use xlink:href="#expand-more" />
@@ -552,7 +618,7 @@
                         </details>
 
                         <details class="faq-item">
-                            <summary class="faq-summary" role="button" aria-expanded="false">
+                            <summary class="faq-summary">
                                 How do we start working together?
                                 <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
                                     <use xlink:href="#expand-more" />
@@ -567,14 +633,16 @@
                                 No commitment required until you're ready.</p>
                         </details>
 
+                    </section>
+                </section>
         </main>
 
         <footer class="footer">
             <div class="scroll-effect-container" data-sync-scrollbar="true" data-animate="true" data-theme="dark">
-                <header class="scroll-effect-header">
-                    <h1 class="scroll-effect-headline fluid">Ready to<br />launch?</h1>
-                </header>
-                <main class="scroll-effect-main">
+                <div class="scroll-effect-header">
+                    <h2 class="scroll-effect-headline fluid">Ready to<br />launch?</h2>
+                </div>
+                <div class="scroll-effect-main">
                     <section class="scroll-effect-section content fluid">
                         <h2 class="scroll-effect-title">
                             <span aria-hidden="true">your business can </span>
@@ -609,13 +677,13 @@
                         <h2 class="scroll-effect-title fluid">With&nbsp;</h2>
                         <h2 class="scroll-effect-title fluid brand-gradient" data-brand="AVG Dev.">AVG Dev.</h2>
                     </section>
-                </main>
-                <footer class="scroll-effect-footer">
+                </div>
+                <div class="scroll-effect-footer">
 
                     <div class="footer-social">
-                        <a href="https://www.facebook.com/pl.avgust/" class="footer-icon"><i
+                        <a href="https://www.facebook.com/pl.avgust/" class="footer-icon" aria-label="Facebook"><i
                                 class='bx bxl-facebook'></i></a>
-                        <a href="https://www.instagram.com/pavel.avg/" class="footer-icon"><i
+                        <a href="https://www.instagram.com/pavel.avg/" class="footer-icon" aria-label="Instagram"><i
                                 class='bx bxl-instagram'></i></a>
                         <a href="https://www.threads.net/@pavel.avg" class="footer-icon" aria-label="Threads">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="1.5rem" height="1.5rem"
@@ -627,7 +695,7 @@
                     </div>
 
                     <p>&#169; 2026 Copyright all rights reserved</p>
-                </footer>
+                </div>
 
             </div>
 

@@ -2,7 +2,7 @@
   if (!document.documentElement.classList.contains('depth-enabled')) return;
   const work = document.getElementById('work');
   const workContainer = work?.querySelector('.work-container');
-  if (workContainer) {
+  if (workContainer && !document.getElementById('solutions')) {
     const solutions = document.createElement('section');
     solutions.className = 'solutions-scene section';
     solutions.id = 'solutions';
@@ -16,7 +16,7 @@
   const viewport = document.createElement('div');
   viewport.className = 'depth-viewport';
   const selectors = {
-    home:'.hero-depth-data > *, .hero-art, .home-social, .hero-footer',
+    home:'.hero-depth-data > *, .hero-art, .home-social',
     about:'.section-title, .about-container > *',
     skills:'.section-title, .skills-subtitle, .skills-text, .skills-data, .skills-img',
     work:'.section-title, .project-filter-card, .pedestal-showcase',
@@ -39,10 +39,10 @@
     content.className = 'depth-content';
     content.append(node); scene.append(content); viewport.append(scene);
     const units = collectUnits(node);
-    return { node, spacer, scene, content, units, start:0, read:0, index, arrivalStart:null, returnStart:null, returnFrom:[], ribbonStart:null };
+    return { node, spacer, scene, content, units, start:0, read:0, index, arrivalStart:null, returnStart:null, returnFrom:[], ribbon:{amount:0,started:null,from:0} };
   });
-  document.body.append(viewport);
-  let frame = 0, layoutFrame = 0, lastScroll = window.scrollY;
+  document.querySelector('.l-main').append(viewport);
+  let frame = 0, layoutFrame = 0, lastScroll = window.scrollY,travelDirection=1;
   const clamp = value => Math.max(0, Math.min(1, value));
   const magnify = progress => {
     const p=clamp(progress), eased=p*p*p*(p*(p*6-15)+10);
@@ -59,6 +59,7 @@
     let animatingArrival=false;
     const y = window.scrollY, vh = innerHeight;
     const scrollingBack=y<lastScroll-.5, scrollingForward=y>lastScroll+.5;
+    if(scrollingBack)travelDirection=-1;else if(scrollingForward)travelDirection=1;
     lastScroll=y;
     viewport.style.visibility = footer && y >= footer.getBoundingClientRect().top + y ? 'hidden' : 'visible';
     let current = y >= scenes[scenes.length - 1].start ? scenes.length - 1 : 0;
@@ -77,24 +78,27 @@
       // The scene stays in place on arrival; its objects approach independently.
       const z = local < 0 ? 0 : 990 * exit;
       item.scene.style.transform = `translateZ(${z}px)`;
-      item.scene.style.opacity = String(local < 0 ? (isRibbon ? 0 : 1) : 1 - Math.pow(exit, 2));
+      item.scene.style.opacity = String(local < 0 ? (isRibbon&&travelDirection>0 ? 0 : 1) : 1 - Math.pow(exit, 2));
       if(isRibbon) {
-        if(local<0 || local>=item.read+item.travel)item.ribbonStart=null;
-        const settled=local>=0 && local<=item.read && !document.documentElement.classList.contains('auto-flight');
-        if(settled && item.ribbonStart===null)item.ribbonStart=now;
-        const rollout=item.ribbonStart===null?0:clamp((now-item.ribbonStart)/2100);
-        item.node.querySelector('iframe')?.contentWindow?.postMessage({type:'ribbon-entrance',progress:rollout},location.origin);
-        if(shown && item.ribbonStart!==null && rollout<1)animatingArrival=true;
+        const settled=local>=-1&&local<=item.read+2&&!document.documentElement.classList.contains('auto-flight');
+        const rollout=window.PortfolioMotion.ribbon(item.ribbon,{local,read:item.read,approach,now,settled,direction:travelDirection});
+        item.node.querySelector('iframe')?.contentWindow?.postMessage({type:'ribbon-entrance',progress:rollout.progress},location.origin);
+        if(shown&&rollout.running)animatingArrival=true;
       }
       item.scene.style.visibility = shown ? 'visible' : 'hidden';
       const pan=Math.max(0,Math.min(item.pan,local));
       item.content.style.transform = `translateY(${-pan}px)`;
-      const isChain=['solutions','work','skills'].includes(item.node.id);
+      const isChain=!isRibbon;
+      const stagger=Math.min(180,800/Math.max(1,item.units.length-1));
       if(isChain && local<=-approach) {
         item.arrivalStart=null;item.returnStart=null;item.returnFrom=[];
       }
+      if(isChain&&shown&&item.pendingArrival!==undefined) {
+        item.arrivalStart=item.pendingArrival;item.pendingArrival=undefined;
+        item.returnStart=null;item.returnFrom=[];
+      }
       if(isChain && local<0 && scrollingBack && item.arrivalStart!==null && item.returnStart===null) {
-        item.returnFrom=item.units.map((unit,index)=>clamp((now-item.arrivalStart-index*220)/1000));
+        item.returnFrom=item.units.map((unit,index)=>window.PortfolioMotion.chainProgress(item.arrivalStart,now,index,item.units.length));
         item.returnStart=now;
       }
       if(isChain && item.returnStart!==null && (scrollingForward||local>=0)) {
@@ -102,21 +106,19 @@
       }
       // Reaching the scene starts one timed sequence for the whole chain.
       // Releasing the wheel must never pause the following cards in mid-flight.
-      if(isChain && item.arrivalStart===null && item.returnStart===null && shown && enter>=.45 && !scrollingBack) item.arrivalStart=now;
+      if(isChain && item.arrivalStart===null && item.returnStart===null && shown && enter>=.05 && (local>=0||!scrollingBack)) item.arrivalStart=now;
       const elapsed=item.arrivalStart===null ? -1 : now-item.arrivalStart;
       const returning=item.returnStart!==null;
       if(isChain && shown && (returning
         ? now-item.returnStart<550+(item.units.length-1)*60
-        : elapsed>=0 && elapsed<1000+(item.units.length-1)*220)) animatingArrival=true;
-      let rank=0;
+        : elapsed>=0 && elapsed<1000+(item.units.length-1)*stagger)) animatingArrival=true;
       item.units.forEach((unit,unitIndex) => {
-        const firstScreen=unit.top < vh*.92;
         // Once assembled, all cards remain in place regardless of scroll position.
         const progress=isChain
           ? returning
             ? (item.returnFrom[unitIndex]||0)*(1-clamp((now-item.returnStart-(item.units.length-1-unitIndex)*60)/550))
-            : clamp((elapsed-unitIndex*220)/1000)
-          : firstScreen ? clamp((enter-Math.min(.45,rank++*.075))/.55) : clamp((pan-(unit.top-vh*.85))/(vh*.42));
+            : window.PortfolioMotion.chainProgress(item.arrivalStart,now,unitIndex,item.units.length)
+          : 1;
         flyUnit(unit,progress,pan);
       });
       const approachingAbout=item.node.id==='about' && local<0 && shown && enter>.15;
@@ -172,16 +174,23 @@
   window.addEventListener('scroll', schedule, { passive:true });
   window.addEventListener('resize', scheduleLayout, { passive:true });
   document.addEventListener('portfolio-flight-ready', schedule);
+  document.addEventListener('portfolio-language-change',scheduleLayout);
   let autoFlight=null,flightCooldown=0;
   const stopFlight=()=>{
     if(autoFlight)cancelAnimationFrame(autoFlight.frame);
     autoFlight=null;
+    scenes.forEach(item=>{item.pendingArrival=undefined;});
     document.documentElement.classList.remove('auto-flight');
     schedule();
   };
   const flyTo=({top,hash})=>{
     stopFlight();
     const from=window.scrollY;
+    const destinationScene=scenes.find(item=>'#'+item.node.id===hash);
+    if(destinationScene&&destinationScene.node.id!=='ribbon-gallery') {
+      destinationScene.pendingArrival=performance.now();
+      destinationScene.returnStart=null;destinationScene.returnFrom=[];
+    }
     const destination=Math.min(document.documentElement.scrollHeight-innerHeight,Math.ceil(top));
     const flight={frame:0,start:null};autoFlight=flight;
     document.documentElement.classList.add('auto-flight');
@@ -282,7 +291,7 @@
     const image=container.querySelector('img:not(.blur)');
     const art=document.createElement('div');art.className='solution-art';
     image.before(art);art.append(image);
-    image.alt=container.closest('.card2').querySelector('h2').textContent.trim()+' preview';
+    image.alt=container.closest('.card2').querySelector('h2,h3').textContent.trim()+' preview';
     let x=4,y=-6,targetX=4,targetY=-6,raf=0;
     const draw=()=>{
       raf=0;x+=(targetX-x)*.14;y+=(targetY-y)*.14;

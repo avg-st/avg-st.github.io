@@ -5,15 +5,15 @@
   // Embedded local textures also work when the portfolio is opened from disk.
   const projectImages = window.portfolioRibbonImages;
   const projects = [
-    { title: "Task Management & To-do App", image: projectImages["task-management"], url: "../../assets/projects/task-management.png" },
+    { title: "Task Management & To-do App", image: projectImages["task-management"] },
     { title: "Weather App", image: projectImages["weather-app"], url: "https://www.figma.com/proto/z0x7tH5Ac9C6xRS9YNN6ob/Weather-App-UI-Design--Community-?node-id=2-2214" },
     { title: "Planto", image: projectImages["planto"], url: "https://www.figma.com/proto/cGdZtnbHOCq5NXBA5ivVtJ/Interactive-Website--Figma-UI-Design-Tutorial-for-Beginners-%7C-Step-by-Step-Guide--Community-?node-id=0-1" },
     { title: "Online Shopping App", image: projectImages["shopping-app"], url: "https://www.figma.com/design/F6DogmD7gBJZ7CglXbnBss/Online-Shopping-App--Community-?node-id=1-2" },
     { title: "Lead Management Dashboard", image: projectImages["1.webp"], url: "../../index.html#work" },
-    { title: "Aspen Travel App", image: projectImages.aspen, url: "../../assets/projects/aspen-travel.png" },
+    { title: "Aspen Travel App", image: projectImages.aspen },
     { title: "Content Management Platform", image: projectImages["3.webp"], url: "../../index.html#work" },
-    { title: "Cinema Booking App", image: projectImages.cinema, url: "../../assets/projects/cinema-booking.png" },
-    { title: "Food Delivery App", image: projectImages.food, url: "../../assets/projects/food-delivery.png" },
+    { title: "Cinema Booking App", image: projectImages.cinema },
+    { title: "Food Delivery App", image: projectImages.food },
     { title: "Admin Panel & Monitoring Dashboard", image: projectImages["6.webp"], url: "../../index.html#work" }
   ];
   const app = document.getElementById("app");
@@ -30,12 +30,14 @@
   links.className = "project-links";
   app.appendChild(links);
   const images = projects.map(project => {
-    const link = document.createElement("a");
+    const link = document.createElement(project.url ? "a" : "div");
     link.className = "project-link";
-    link.href = project.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `View ${project.title}`);
+    if(project.url) {
+      link.href = project.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `View ${project.title}`);
+    }
     const image = new Image();
     image.alt = project.title;
     image.draggable = false;
@@ -114,7 +116,7 @@
       motion.pointerY = event.clientY / innerHeight * 2 - 1;
       if (conveyor && Math.abs(motion.velocity) < .001) {
         const slot = conveyor.pick(event.clientX, event.clientY, motion);
-        canvas.style.cursor = slot >= 0 ? "pointer" : "";
+        canvas.style.cursor = slot >= 0 && projects[slot].url ? "pointer" : "";
       }
     }
   });
@@ -124,7 +126,7 @@
   app.addEventListener("click", event => {
     if (!conveyor || event.target.closest("a") || dragged) return;
     const slot = conveyor.pick(event.clientX, event.clientY, motion);
-    if (slot >= 0) window.open(projects[slot].url, "_blank", "noopener,noreferrer");
+    if (slot >= 0 && projects[slot].url) window.open(projects[slot].url, "_blank", "noopener,noreferrer");
   });
   app.addEventListener("pointerleave", () => {
     motion.pointerX = motion.pointerY = 0;
@@ -168,7 +170,8 @@
       motion.pointerY = data.y * 2 - 1;
       const canPick = data.type === "ribbon-pick" || Math.abs(motion.targetScrollOffset - motion.scrollOffset) < .01;
       const slot = canPick ? conveyor?.pick(data.x * innerWidth, data.y * innerHeight, motion) ?? -1 : -1;
-      window.parent.postMessage({ type: data.type === "ribbon-pick" && slot >= 0 ? "ribbon-project" : "ribbon-hover", active: slot >= 0, url: slot >= 0 ? projects[slot].url : undefined }, location.protocol === "file:" ? "*" : location.origin);
+      const actionable=slot >= 0 && Boolean(projects[slot].url);
+      window.parent.postMessage({ type: data.type === "ribbon-pick" && actionable ? "ribbon-project" : "ribbon-hover", active: actionable, url: actionable ? projects[slot].url : undefined }, location.protocol === "file:" ? "*" : location.origin);
       return;
     }
     if (data?.type !== "ribbon-visibility") return;
