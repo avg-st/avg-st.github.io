@@ -9,6 +9,8 @@
 .depth-scene { position:absolute; inset:0; overflow:clip; transform-origin:50% 48%; transform-style:preserve-3d; opacity:0; visibility:hidden; pointer-events:none; }
 .depth-scene.is-current { pointer-events:auto; }
 .depth-scene.is-approaching .card-wrap { pointer-events:auto; }
+#about .card-wrap .card { transition:box-shadow .6s ease; backface-visibility:hidden; }
+#about .card-wrap .card-bg { transition:opacity .6s ease; }
 .depth-content { width:100%; position:relative; }
 .flight-unit { transform-origin:50% 50%; }
 .depth-content > section { margin-inline:auto; }
@@ -48,6 +50,6 @@
   .depth-enabled .solutions-scene .card2 { grid-template-columns:1fr; padding:12px; gap:20px; }
   .depth-enabled .solutions-scene .card2 .con-img { width:min(100%,320px); margin:auto; }
   .depth-enabled .solutions-scene .card2 .con-text { text-align:center; }
-  .depth-enabled .solutions-scene .card2 .con-text h2 { font-size:22px; line-height:1.2; margin:0 0 12px; }
+  .depth-enabled .solutions-scene .card2 .con-text :is(h2,h3) { font-size:22px; line-height:1.2; margin:0 0 12px; }
   .depth-enabled .solutions-scene .card2 .con-text p { font-size:15px; line-height:1.5; margin:0; }
 }

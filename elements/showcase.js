@@ -37,6 +37,7 @@
   let pointerStart = null;
   const syncScroll = () => {
     pendingFrame = 0;
+    if(document.documentElement.classList.contains('depth-enabled'))return;
     if (visible) send({ type: 'ribbon-page-scroll', offset: -frame.getBoundingClientRect().top * .0025 });
   };
   const scheduleScroll = () => {
@@ -90,8 +91,7 @@
         'https://www.figma.com/proto/z0x7tH5Ac9C6xRS9YNN6ob/Weather-App-UI-Design--Community-?node-id=2-2214',
         'https://www.figma.com/proto/cGdZtnbHOCq5NXBA5ivVtJ/Interactive-Website--Figma-UI-Design-Tutorial-for-Beginners-%7C-Step-by-Step-Guide--Community-?node-id=0-1'];
       if (figmaProjects.includes(event.data.url)) location.assign(event.data.url);
-      else if (['../../assets/projects/task-management.png', '../../assets/projects/aspen-travel.png', '../../assets/projects/cinema-booking.png', '../../assets/projects/food-delivery.png'].includes(event.data.url)) window.open(new URL(event.data.url, frame.src).href, '_blank', 'noopener,noreferrer');
-      else location.hash = 'work';
+      else if(event.data.url === '../../index.html#work') location.hash = 'work';
     }
   });
 })();

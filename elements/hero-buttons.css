@@ -1,0 +1,43 @@
+/* Inspired by ARS's animated gradient ghost button; scoped to the Home CTAs. */
+.home .hero-actions { align-items:stretch; }
+.home .hero-actions .hero-cta {
+  --cta-a:#c59aff; --cta-b:#7ce6df; --cta-c:#ef9acc;
+  position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; min-width:190px; max-width:100%; min-height:56px; padding:16px 24px;
+  border:0; border-radius:8px; background:transparent; box-shadow:none;
+  font:600 14px/1.4 var(--body-font); text-align:center; text-decoration:none;
+  transition:box-shadow .35s ease,translate .2s ease;
+}
+.home .hero-actions .hero-cta::before {
+  content:''; position:absolute; inset:1px; z-index:-1; border-radius:7px; pointer-events:none;
+  background:linear-gradient(120deg,var(--cta-a),var(--cta-b),var(--cta-c));
+  opacity:.035; transition:opacity .35s ease;
+}
+.hero-cta-frame { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.hero-cta-frame rect { fill:none; stroke-width:1.7; vector-effect:non-scaling-stroke; stroke-dasharray:100; stroke-dashoffset:0; }
+.hero-cta-frame stop { stop-color:var(--cta-a); }
+.hero-cta-frame stop:nth-child(2) { stop-color:var(--cta-b); }
+.hero-cta-frame stop:nth-child(3) { stop-color:var(--cta-c); }
+.hero-cta-label {
+  color:var(--cta-a); background:linear-gradient(120deg,var(--cta-a),var(--cta-b),var(--cta-c),var(--cta-a));
+  background-size:300% 300%; background-clip:text; -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-buttons-ready .hero-cta-frame rect { animation:hero-cta-draw .9s ease-in-out both; }
+.hero-buttons-ready .hero-cta:nth-child(2) .hero-cta-frame rect { animation-delay:.16s; }
+.hero-buttons-ready .hero-cta-label { animation:hero-cta-gradient 4s ease-in-out infinite; }
+.hero-buttons-ready .hero-cta-frame stop { animation:hero-cta-color 4s ease-in-out infinite; }
+.hero-buttons-ready .hero-cta-frame stop:nth-child(2) { animation-delay:-1.33s; }
+.hero-buttons-ready .hero-cta-frame stop:nth-child(3) { animation-delay:-2.66s; }
+.home .hero-actions .hero-cta:is(:hover,:focus-visible) { box-shadow:0 0 26px #a987ed25,inset 0 0 18px #9c9aeb0d; }
+.home .hero-actions .hero-cta:is(:hover,:focus-visible)::before { opacity:.14; }
+.home .hero-actions .hero-cta:focus-visible { outline:2px solid var(--cta-b); outline-offset:5px; }
+.home .hero-actions .hero-cta:active { translate:0 1px; }
+[data-theme="light"] .home .hero-actions .hero-cta { --cta-a:#7440a8; --cta-b:#166d7b; --cta-c:#a53878; }
+@keyframes hero-cta-draw { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@keyframes hero-cta-gradient { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes hero-cta-color { 0%,100% { stop-color:var(--cta-a); } 33% { stop-color:var(--cta-b); } 66% { stop-color:var(--cta-c); } }
+@media(prefers-reduced-motion:reduce) {
+  .hero-buttons-ready .hero-cta-frame rect,.hero-buttons-ready .hero-cta-frame stop,.hero-buttons-ready .hero-cta-label { animation:none; }
+  .home .hero-actions .hero-cta,.home .hero-actions .hero-cta::before { transition:none; }
+}

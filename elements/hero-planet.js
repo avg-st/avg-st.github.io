@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 const host=document.querySelector('.hero-art');
 const stage=host?.querySelector('.hero-planet-stage');
-if(stage) {
+if(stage&&!document.documentElement.classList.contains('reading-mode')) {
   try { createPlanet(); }
   catch(error) { host.dataset.renderState='unavailable';console.warn('Hero planet unavailable:',error); }
 }
@@ -94,7 +94,7 @@ function createPlanet() {
     rings.push({orbit,satellite,config,index});
   }
   let frame=0,lastTime=null,time=0,visible=false,width=0,height=0;
-  let tiltX=0,tiltY=0,targetX=0,targetY=0;
+  let tiltX=0,tiltY=0,targetX=0,targetY=0,pointerActive=false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const coarse=matchMedia('(pointer:coarse)');
   const request=()=>{if(!frame)frame=requestAnimationFrame(draw);};
@@ -115,7 +115,8 @@ function createPlanet() {
     const dt=lastTime===null?1/60:(now-lastTime)/1000;
     if(coarse.matches&&lastTime!==null&&dt<1/30){request();return;}
     lastTime=now;if(!reduced.matches)time+=Math.min(dt,.1);
-    tiltX+=(targetX-tiltX)*.08;tiltY+=(targetY-tiltY)*.08;
+    const tiltBlend=window.PortfolioMotion.tiltBlend(dt,pointerActive);
+    tiltX+=(targetX-tiltX)*tiltBlend;tiltY+=(targetY-tiltY)*tiltBlend;
     system.rotation.set(tiltX,tiltY,0);system.position.y=Math.sin(time*.5)*.045;
     planet.rotation.y=time*.065;planet.rotation.z=.12;
     for(const {orbit,satellite,config,index} of rings) {
@@ -130,10 +131,14 @@ function createPlanet() {
   }
   host.addEventListener('pointermove',event=>{
     if(event.pointerType!=='mouse'||reduced.matches)return;
+    pointerActive=true;
     const rect=host.getBoundingClientRect();targetX=(event.clientY-rect.top)/rect.height*.24-.12;
     targetY=(event.clientX-rect.left)/rect.width*.36-.18;request();
   });
-  host.addEventListener('pointerleave',()=>{targetX=targetY=0;request();});
+  const releaseTilt=()=>{pointerActive=false;targetX=targetY=0;request();};
+  host.addEventListener('pointerleave',releaseTilt);
+  host.addEventListener('pointercancel',releaseTilt);
+  window.addEventListener('blur',releaseTilt);
   const theme=()=>{const light=document.documentElement.dataset.theme==='light';ambient.intensity=light?1.8:1.3;renderer.toneMappingExposure=light?1.1:1.2;request();};
   new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   new ResizeObserver(resize).observe(stage);
