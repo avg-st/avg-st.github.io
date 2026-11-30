@@ -101,7 +101,7 @@ test('ribbon unfolds only after forward arrival, reverses already unfolded, then
   assert.equal(frame(0,5600,1,true).progress,1);
 });
 test('primary system language controls localization; unsupported languages use English',()=>{
-  for(const [locale,expected] of [['ru-RU','ru'],['es-ES','es'],['es-MX','es'],['en-GB','en'],['fr-FR','en'],['RU_ru','ru']])assert.equal(translator(locale).language,expected);
+  for(const [locale,expected] of [['ru-RU','ru'],['es-ES','es'],['es-MX','es'],['en-GB','en'],['fr-FR','en'],['RU_ru','ru'],['uk-UA','uk'],['UK_ua','uk'],['uk','uk']])assert.equal(translator(locale).language,expected);
   assert.equal(makeI18n({navigator:{languages:['fr','ru']}},rows).language,'en');
   assert.equal(makeI18n({navigator:{language:'es'}},rows).language,'es');
   assert.equal(makeI18n({},rows).language,'en');
@@ -109,8 +109,13 @@ test('primary system language controls localization; unsupported languages use E
   assert.equal(translator('es').t('Weather App preview'),'Vista previa de App del tiempo');
   assert.equal(translator('ru').t('3 project image(s) could not load. Their links remain available.'),'Не удалось загрузить изображения: 3. Ссылки на проекты доступны.');
   assert.equal(translator('en').t('Частые вопросы'),'Frequently Asked Questions');
+  assert.equal(translator('uk-UA').t('Launched.'),'Готовий до запуску.');
+  assert.equal(translator('uk-UA').t('View Weather App'),'Переглянути застосунок погоди');
+  assert.equal(translator('uk-UA').t('Weather App preview'),'Попередній перегляд: Застосунок погоди');
+  assert.equal(translator('uk-UA').t('3 project image(s) could not load. Their links remain available.'),'Не вдалося завантажити зображення: 3. Посилання на проєкти доступні.');
+  assert.equal(translator('en').t('Готовий до запуску.'),'Launched.');
 });
-test('all HTML interface text and accessible labels have Russian and Spanish translations',()=>{
+test('all HTML interface text and accessible labels have Russian, Spanish and Ukrainian translations',()=>{
   const python=String.raw`
 import json,sys
 from html.parser import HTMLParser
@@ -136,13 +141,17 @@ print(json.dumps(strings))
   const unchanged=new Set(['AVG','Dev','.','AVG DEV','AVG Dev.','React Native','TypeScript','iOS & Android','Threads','image']);
   const missing=JSON.parse(parsed.stdout).map(normalize).filter(text=>!known.has(text)&&!unchanged.has(text)&&!/^\d+%?$/.test(text));
   assert.deepEqual([...new Set(missing)],[]);
-  for(const row of rows){assert.equal(row.length,3);assert.ok(row.every(text=>typeof text==='string'&&text.trim()));}
+  for(const row of rows){
+    assert.equal(row.length,4);assert.ok(row.every(text=>typeof text==='string'&&text.trim()));
+    const placeholders=text=>[...text.matchAll(/\{\w+\}/g)].map(match=>match[0]).sort();
+    assert.deepEqual(placeholders(row[3]),placeholders(row[0]),row[0]);
+  }
 });
 test('every model has localized service copy and metadata',()=>{
   const models=fs.readFileSync(path.join(root,'elements/pedestal.js'),'utf8');
   const ids=[...models.matchAll(/id: '([^']+)'/g)].map(match=>match[1]);
   assert.equal(ids.length,18);
-  for(const id of ids){assert.equal(global.PortfolioModelTranslations[id].length,2);assert.ok(global.PortfolioModelTranslations[id].every(text=>text.length>80));}
+  for(const id of ids){assert.equal(global.PortfolioModelTranslations[id].length,3);assert.ok(global.PortfolioModelTranslations[id].every(text=>text.length>80));}
   const known=new Set(rows.map(row=>row[0]));
   for(const match of models.matchAll(/(?:name|category): '([^']+)'/g))assert.ok(known.has(match[1]),match[1]);
 });

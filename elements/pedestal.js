@@ -366,7 +366,7 @@ const initPedestal = () => {
     infoTitle.textContent = model.name
     const language=window.PortfolioI18n?.language||'en'
     const translated=window.PortfolioModelTranslations?.[model.id]
-    infoDesc.textContent = language==='en'||!translated?model.description:translated[language==='ru'?0:1]
+    infoDesc.textContent = translated?.[{ru:0,es:1,uk:2}[language]] || model.description
 
     infoSpecs.innerHTML = model.specs
       .map(spec => `<div class="pedestal-spec"><span class="pedestal-spec-label">${spec.label}</span><span class="pedestal-spec-value">${spec.value}</span></div>`)

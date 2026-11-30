@@ -30,13 +30,14 @@
   const descriptions={
     en:'Custom iOS and Android apps with React Native. Explore AVG Dev. projects, interactive 3D showcases, UI/UX design and business integrations.',
     ru:'Разработка приложений для iOS и Android на React Native. Проекты AVG Dev., UI/UX-дизайн, интерактивные 3D-витрины и интеграции для бизнеса.',
-    es:'Apps para iOS y Android con React Native. Descubre los proyectos de AVG Dev., diseño UI/UX, vitrinas 3D interactivas e integraciones para tu negocio.'
+    es:'Apps para iOS y Android con React Native. Descubre los proyectos de AVG Dev., diseño UI/UX, vitrinas 3D interactivas e integraciones para tu negocio.',
+    uk:'Розробка застосунків для iOS та Android на React Native. Проєкти AVG Dev., UI/UX-дизайн, інтерактивні 3D-вітрини та інтеграції для бізнесу.'
   };
   const metadata=()=>{
     const language=window.PortfolioI18n?.language||'en';
     for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])document.querySelector(selector)?.setAttribute('content',descriptions[language]);
     for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]'])document.querySelector(selector)?.setAttribute('content',document.title);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content',{en:'en_US',ru:'ru_RU',es:'es_ES'}[language]);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content',{en:'en_US',ru:'ru_RU',es:'es_ES',uk:'uk_UA'}[language]);
   };
   metadata();document.addEventListener('portfolio-language-change',metadata);
 })();

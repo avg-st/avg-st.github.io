@@ -6,7 +6,7 @@
   const normalize=text=>String(text).replace(/\s+/g,' ').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/…/g,'...').trim();
   const detectLanguage=nav=>{
     const language=String(nav?.languages?.[0]||nav?.language||'en').toLowerCase().split(/[-_]/)[0];
-    return ['en','ru','es'].includes(language)?language:'en';
+    return ['en','ru','es','uk'].includes(language)?language:'en';
   };
   let language=detectLanguage(root.navigator);
   const catalog=new Map(),reverse=new Map();
@@ -14,7 +14,7 @@
   const source=text=>reverse.get(normalize(text))||text;
   const t=(text,params={})=>{
     const row=catalog.get(normalize(source(text)));
-    let result=row?row[{en:0,ru:1,es:2}[language]]:text;
+    let result=row?row[{en:0,ru:1,es:2,uk:3}[language]]:text;
     // Dynamic accessible names and loading errors retain their English source.
     if(!row) {
       const view=String(text).match(/^View (.+)$/),preview=String(text).match(/^(.+) preview$/);
@@ -57,7 +57,7 @@
   }
   const sendLanguage=()=>document.querySelector('.ribbon-showcase-frame')?.contentWindow?.postMessage({type:'portfolio-language',language},root.location.origin);
   function setLanguage(next) {
-    language=['en','ru','es'].includes(next)?next:'en';document.documentElement.lang=language;
+    language=['en','ru','es','uk'].includes(next)?next:'en';document.documentElement.lang=language;
     apply();sendLanguage();document.dispatchEvent(new CustomEvent('portfolio-language-change'));
   }
   api.apply=apply;api.setLanguage=setLanguage;
