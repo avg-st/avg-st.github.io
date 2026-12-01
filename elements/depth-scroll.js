@@ -43,12 +43,20 @@
   });
   document.querySelector('.l-main').append(viewport);
   let frame = 0, layoutFrame = 0, lastScroll = window.scrollY,travelDirection=1;
+  let fontsReady = !document.fonts;
   const clamp = value => Math.max(0, Math.min(1, value));
   const magnify = progress => {
     const p=clamp(progress), eased=p*p*p*(p*(p*6-15)+10);
     return .002*Math.pow(500,eased);
   };
   function flyUnit(unit, progress, pan) {
+    if (progress >= 1) {
+      // Identity transforms still keep text in a composited/scaled layer.
+      unit.element.style.scale='none';
+      unit.element.style.translate='none';
+      unit.element.style.visibility='visible';
+      return;
+    }
     const size=magnify(progress);
     unit.element.style.scale=String(size);
     unit.element.style.translate=`${(innerWidth/2-unit.left-unit.width/2)*(1-size)}px ${(innerHeight*.5-unit.top+pan-unit.height/2)*(1-size)}px`;
@@ -56,7 +64,9 @@
   }
   function render(now=performance.now()) {
     frame = 0;
-    let animatingArrival=false;
+    // Measure and animate with final font metrics, rather than swapping fonts mid-arrival.
+    if (!fontsReady) return;
+    let animatingArrival=false,needsPerspective=false;
     const y = window.scrollY, vh = innerHeight;
     const scrollingBack=y<lastScroll-.5, scrollingForward=y>lastScroll+.5;
     if(scrollingBack)travelDirection=-1;else if(scrollingForward)travelDirection=1;
@@ -68,16 +78,16 @@
       const previous = scenes[i - 1];
       const approach = previous?.travel || vh;
       const enter = clamp(((local + approach) / approach - .14) / .86);
-      let exit = clamp((local - item.read) / item.travel);
       // Leave room to experience the journey before revealing the destination.
-      exit = clamp(exit / .36);
+      const exit = window.PortfolioMotion.sceneExit(local,item.read,item.travel);
       const isRibbon = item.node.id === 'ribbon-gallery';
       const active = local >= 0 && local < item.read + item.travel;
       if (active) current = i;
       const shown = local > -approach && exit < 1;
       // The scene stays in place on arrival; its objects approach independently.
       const z = local < 0 ? 0 : 990 * exit;
-      item.scene.style.transform = `translateZ(${z}px)`;
+      item.scene.style.transform = z > 0 ? `translateZ(${z}px)` : 'none';
+      if (shown && z > 0) needsPerspective=true;
       item.scene.style.opacity = String(local < 0 ? (isRibbon&&travelDirection>0 ? 0 : 1) : 1 - Math.pow(exit, 2));
       if(isRibbon) {
         const settled=local>=-1&&local<=item.read+2&&!document.documentElement.classList.contains('auto-flight');
@@ -87,7 +97,8 @@
       }
       item.scene.style.visibility = shown ? 'visible' : 'hidden';
       const pan=Math.max(0,Math.min(item.pan,local));
-      item.content.style.transform = `translateY(${-pan}px)`;
+      const alignedPan=Math.round(pan*(window.devicePixelRatio||1))/(window.devicePixelRatio||1);
+      item.content.style.transform = alignedPan ? `translateY(${-alignedPan}px)` : 'none';
       const isChain=!isRibbon;
       const stagger=Math.min(180,800/Math.max(1,item.units.length-1));
       if(isChain && local<=-approach) {
@@ -130,6 +141,7 @@
       item.scene.setAttribute('aria-hidden', String(!(active||approachingAbout)));
       item.scene.style.zIndex = String(scenes.length - i);
     });
+    viewport.classList.toggle('is-travelling',needsPerspective);
     const departure = scenes[current];
     const progress = clamp((y - departure.start - departure.read) / departure.travel);
     document.dispatchEvent(new CustomEvent('portfolio-flight', { detail:{ progress, leg:current, visible:true } }));
@@ -313,4 +325,8 @@
     if (event.source === document.querySelector('.ribbon-showcase-frame')?.contentWindow && event.origin === location.origin && event.data?.type === 'ribbon-ready') schedule();
   });
   layout();
+  if (document.fonts) document.fonts.ready.then(() => {
+    fontsReady = true;
+    layout();
+  });
 })();

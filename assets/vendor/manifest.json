@@ -1,0 +1,82 @@
+[
+  {
+    "path": "assets/vendor/three/examples/jsm/environments/RoomEnvironment.js",
+    "source": "https://registry.npmjs.org/three/-/three-0.160.0.tgz",
+    "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+  },
+  {
+    "path": "assets/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+    "source": "https://registry.npmjs.org/three/-/three-0.160.0.tgz",
+    "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+  },
+  {
+    "path": "assets/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+    "source": "https://registry.npmjs.org/three/-/three-0.160.0.tgz",
+    "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+    "path": "assets/vendor/three/build/three.module.js",
+    "source": "https://registry.npmjs.org/three/-/three-0.160.0.tgz",
+    "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  },
+  {
+    "path": "assets/vendor/three/LICENSE",
+    "source": "https://registry.npmjs.org/three/-/three-0.160.0.tgz",
+    "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+  },
+  {
+    "path": "assets/vendor/normalize/normalize.css",
+    "source": "https://registry.npmjs.org/normalize.css/-/normalize.css-8.0.1.tgz",
+    "sha256": "580818700724d42d7fcc4979b0197971fca1c6d2e0286769237a0ac897df5512"
+  },
+  {
+    "path": "assets/vendor/normalize/LICENSE.md",
+    "source": "https://registry.npmjs.org/normalize.css/-/normalize.css-8.0.1.tgz",
+    "sha256": "89a9a9ace8be9e79bdc962823479bf980e4a14777ebe51b37e669f658e6f25ef"
+  },
+  {
+    "path": "assets/fonts/boxicons.woff2",
+    "source": "https://registry.npmjs.org/boxicons/-/boxicons-2.1.4.tgz",
+    "sha256": "4b87cbc74f3ffaf08314a5d81b501be6fc36f553dbe446ef5a4b29f0138ba0b0"
+  },
+  {
+    "path": "boxicons.min.css",
+    "source": "https://registry.npmjs.org/boxicons/-/boxicons-2.1.4.tgz",
+    "sha256": "2934c91f4aced7822a2ec339dc7b6cf9a74aba8b783c9df9c9881669f83049bc"
+  },
+  {
+    "path": "assets/vendor/boxicons/LICENSE",
+    "source": "https://registry.npmjs.org/boxicons/-/boxicons-2.1.4.tgz",
+    "sha256": "1676a8bdd036382b7bdb8a9ec26a55af6bf15035dd4d405169da2ee45b066e22"
+  },
+  {
+    "path": "assets/fonts/PlayfairDisplay-Variable.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+    "sha256": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6"
+  },
+  {
+    "path": "assets/fonts/PlayfairDisplay-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/OFL.txt",
+    "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e"
+  },
+  {
+    "path": "assets/fonts/Raleway-Variable.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/raleway/Raleway%5Bwght%5D.ttf",
+    "sha256": "8bbcc3eb8275c388f4bcd998832f8a4b943eadbaf6a595205312774b5951aefb"
+  },
+  {
+    "path": "assets/fonts/Raleway-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/raleway/OFL.txt",
+    "sha256": "7e946cf1171784d1015279e7dc35f827957a6b5d1f1f659ae0c98e5f5e37ed9b"
+  },
+  {
+    "path": "assets/fonts/Geist-Variable.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/Geist%5Bwght%5D.ttf",
+    "sha256": "73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659"
+  },
+  {
+    "path": "assets/fonts/Geist-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/OFL.txt",
+    "sha256": "1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f"
+  }
+]

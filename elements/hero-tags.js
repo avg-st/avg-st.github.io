@@ -10,7 +10,14 @@
       x+=(targetX-x)*blend;y+=(targetY-y)*blend;
       tag.style.setProperty('--tag-x',x+'deg');tag.style.setProperty('--tag-y',y+'deg');
       if(Math.abs(targetX-x)+Math.abs(targetY-y)>.01)frame=requestAnimationFrame(draw);
-      else last=null;
+      else {
+        last=null;
+        if(!hovering) {
+          x=y=0;
+          tag.style.removeProperty('--tag-x');tag.style.removeProperty('--tag-y');
+          tag.classList.remove('is-tilting');
+        }
+      }
     };
     const schedule=()=>{if(!frame){last=null;frame=requestAnimationFrame(draw);}};
     const reset=()=>{hovering=false;targetX=targetY=0;schedule();};
@@ -18,7 +25,7 @@
       if(event.pointerType!=='mouse'||reduced.matches)return;
       const bounds=tag.getBoundingClientRect();
       const tilt=window.PortfolioMotion.pointerTilt(bounds,event.clientX,event.clientY);
-      hovering=true;targetX=-tilt.y*24;targetY=tilt.x*24;schedule();
+      hovering=true;tag.classList.add('is-tilting');targetX=-tilt.y*24;targetY=tilt.x*24;schedule();
     },{passive:true});
     tag.addEventListener('pointerleave',reset);
     tag.addEventListener('pointercancel',reset);

@@ -143,7 +143,6 @@ html[data-theme="light"],
   box-shadow: 0 8px 24px #43346b08;
 }
 
-[data-theme="light"] .skills-percentage,
 [data-theme="light"] .faq-summary {
   color: #49435d;
 }

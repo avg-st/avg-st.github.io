@@ -481,13 +481,6 @@ body::before {
     border: 1px solid #ffffff0c;
 }
 
-.skills-bar {
-    background: linear-gradient(90deg, #9f69dc, #67c6d4);
-}
-
-.skills-percentage {
-    color: #aaa6c2;
-}
 
 .faq-container {
     --faq-bg: #141429;

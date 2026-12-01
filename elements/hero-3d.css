@@ -1,7 +1,7 @@
 /* Weightless hero: independent, slow orbits rather than solid extrusions. */
-.l-header { animation:space-header 13s ease-in-out infinite; box-shadow:0 16px 55px #0003,inset 0 1px 0 #ded1ff35; perspective:1400px; }
-.nav.bd-grid { transform-style:preserve-3d; transform:rotateX(var(--depth-x,0deg)) rotateY(var(--depth-y,0deg)); }
-.nav-logo { transform:translateZ(18px); }
+.l-header { box-shadow:0 16px 55px #0003,inset 0 1px 0 #ded1ff35; }
+.nav.bd-grid { transform:none; }
+.nav-logo { transform:none; }
 .brand-mark { animation:space-mark 9s ease-in-out infinite; filter:drop-shadow(0 0 12px #a77ffb35); }
 .nav-link { display:inline-block; transition:translate .6s ease; }
 .nav-link:hover,.nav-link:focus-visible { translate:0 -3px; }

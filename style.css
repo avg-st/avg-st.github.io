@@ -1,7 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Bonheur+Royale&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
-@import url('https://unpkg.com/normalize.css') layer(normalize);
+@import url('assets/vendor/normalize/normalize.css') layer(normalize);
+
+/* One local variable font covers Latin, Russian and Ukrainian at every weight. */
+@font-face {
+    font-family: 'Geist';
+    src: url('assets/fonts/Geist-Variable.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Raleway';
+    src: url('assets/fonts/Raleway-Variable.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
 
 :root {
     --header-height: 3rem;
@@ -10,7 +32,7 @@
     --first-color: #4070F4;
     --second-color: #0E2431;
 
-    --body-font: 'Montserrat', sans-serif;
+    --body-font: 'Geist', Arial, sans-serif;
     --big-font-size: 2rem;
     --h2-font-size: 1.25rem;
     --normal-font-size: 1.2rem;
@@ -141,7 +163,7 @@ img {
         }
 
 .nav-logo { color: var(--second-color); 
-        font-family: "Bonheur Royale", cursive;
+        font-family: var(--body-font);
         font-weight: 400;
         font-style: normal;
         font-optical-sizing: auto;
@@ -257,22 +279,6 @@ img {
     align-items: center;
 }
 
-.skills-bar {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    background-color: var(--first-color);
-    height: 0.25rem;
-    border-radius: .5rem;
-    z-index: var(--z-back);
-}
-
-.skills-html { width: 95%; }
-.skills-css { width: 92%; }
-.skills-js { width: 95%; }
-.skills-ux { width: 85%; }
-.skills-tools { width: 90%; }
-.skills-ai { width: 80%; }
 .skills-img { border-radius: .5rem; }
 
 /*WORK*/

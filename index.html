@@ -5,14 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pavel Avgust — React Native Mobile App Developer | AVG Dev.</title>
-    <meta name="description" content="Pavel Avgust (AVG Dev.) develops iOS and Android apps with React Native and TypeScript. Explore mobile interfaces, services and discuss your app project.">
+    <meta name="description"
+        content="Pavel Avgust (AVG Dev.) develops iOS and Android apps with React Native and TypeScript. Explore mobile interfaces, services and discuss your app project.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="author" content="Pavel Avgust">
     <link rel="canonical" href="https://avg-st.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AVG Dev.">
     <meta property="og:title" content="Pavel Avgust — React Native Mobile App Developer | AVG Dev.">
-    <meta property="og:description" content="Pavel Avgust (AVG Dev.) develops iOS and Android apps with React Native and TypeScript. Explore mobile interfaces, services and discuss your app project.">
+    <meta property="og:description"
+        content="Pavel Avgust (AVG Dev.) develops iOS and Android apps with React Native and TypeScript. Explore mobile interfaces, services and discuss your app project.">
     <meta property="og:url" content="https://avg-st.github.io/">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://avg-st.github.io/assets/social-preview.jpg">
@@ -21,10 +23,9 @@
     <meta property="og:image:alt" content="Aspen travel app interface preview">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pavel Avgust — React Native Mobile App Developer | AVG Dev.">
-    <meta name="twitter:description" content="Pavel Avgust (AVG Dev.) develops iOS and Android apps with React Native and TypeScript. Explore mobile interfaces, services and discuss your app project.">
+    <meta name="twitter:description"
+        content="Pavel Avgust (AVG Dev.) develops iOS and Android apps with React Native and TypeScript. Explore mobile interfaces, services and discuss your app project.">
     <meta name="twitter:image" content="https://avg-st.github.io/assets/social-preview.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":"https://avg-st.github.io/#website","url":"https://avg-st.github.io/","name":"AVG Dev.","publisher":{"@id":"https://avg-st.github.io/#person"}},
@@ -33,27 +34,30 @@
       {"@type":"Service","@id":"https://avg-st.github.io/#service","url":"https://avg-st.github.io/#skills","name":"Mobile App Development","description":"Cross-platform iOS and Android development with React Native and TypeScript, custom UI/UX design, backend and API integration.","serviceType":"React Native development, UI/UX design and business integrations","provider":{"@id":"https://avg-st.github.io/#person"}}
     ]}
     </script>
-    <script>document.documentElement.classList.toggle('reading-mode',new URLSearchParams(location.search).get('view')==='reading');</script>
+    <script>document.documentElement.classList.toggle('reading-mode', new URLSearchParams(location.search).get('view') === 'reading');</script>
     <link rel="icon" href="assets/avg-dev-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=project-edges-1">
+    <link rel="preload" href="assets/fonts/Geist-Variable.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="style.css?v=local-assets-2">
     <link rel="stylesheet" href="elements/showcase.css?v=slider-width-fit-6">
     <link rel="stylesheet" href="elements/neon.css?v=5">
     <link rel="stylesheet" href="elements/project-grid.css?v=preview-5">
     <link rel="stylesheet" href="elements/pedestal.css?v=3">
     <link rel="stylesheet" href="elements/theme.css?v=5">
-    <link rel="stylesheet" href="elements/hero-3d.css?v=weightless-2">
-    <link rel="stylesheet" href="elements/hero-planet.css?v=1">
+    <link rel="stylesheet" href="elements/hero-3d.css?v=sharp-3">
+    <link rel="stylesheet" href="elements/hero-planet.css?v=sharp-2">
     <link rel="stylesheet" href="elements/hero-dust.css?v=1">
     <link rel="stylesheet" href="elements/hero-buttons.css?v=1">
-    <link rel="stylesheet" href="elements/hero-tags.css?v=1">
+    <link rel="stylesheet" href="elements/hero-tags.css?v=sharp-3">
+    <link rel="stylesheet" href="elements/service-effects.css?v=materials-6">
+    <script src="elements/service-effects.js?v=materials-6" defer></script>
     <link rel="stylesheet" href="elements/home-scroll-hint.css?v=1">
-    <script src="elements/motion-state.js" defer></script>
-    <script src="elements/hero-3d.js" defer></script>
+    <script src="elements/motion-state.js?v=sharp-2" defer></script>
+    <script src="elements/hero-3d.js?v=sharp-2" defer></script>
     <script type="importmap">
     {
         "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            "three": "./assets/vendor/three/build/three.module.js",
+            "three/addons/": "./assets/vendor/three/examples/jsm/"
         }
     }
     </script>
@@ -66,8 +70,7 @@
     <script src="elements/showcase.js?v=shopping-project-2" defer></script>
     <script type="module" src="elements/pedestal.js?v=3" defer></script>
     <script type="module" src="elements/hero-planet.js?v=1"></script>
-    <link href='https://fonts.googleapis.com/css?family=Playfair+Display:700|Raleway:500.700' rel='stylesheet'>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="boxicons.min.css?v=local-2" rel="stylesheet">
 
     <!-- Начальные стили для ScrollReveal -->
 
@@ -79,12 +82,12 @@
     <script src="vue.min.js"></script>
     <script src="scrollreveal.js"></script>
     <script>if (!document.documentElement.classList.contains('reading-mode') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('depth-enabled');</script>
-    <link rel="stylesheet" href="elements/depth-scroll.css?v=1">
+    <link rel="stylesheet" href="elements/depth-scroll.css?v=sharp-2">
     <link rel="stylesheet" href="elements/accessibility.css?v=1">
     <script src="main.js" defer></script>
-    <script src="elements/depth-scroll.js?v=1" defer></script>
+    <script src="elements/depth-scroll.js?v=sharp-3" defer></script>
     <script src="elements/hero-dust.js?v=1" defer></script>
-    <script src="elements/hero-tags.js?v=1" defer></script>
+    <script src="elements/hero-tags.js?v=sharp-2" defer></script>
     <script src="elements/home-scroll-hint.js?v=1" defer></script>
     <script src="elements/accessibility.js" defer></script>
     <script type="module" src="elements/space-flight.js?v=1"></script>
@@ -95,7 +98,39 @@
         <a href="#home" class="skip-link">Skip to content</a>
         <a href="?view=reading#home" id="reading-mode-link">Read without animations</a>
     </div>
-    <noscript><style>#preloader{display:none!important}.l-main,.home-img{visibility:visible!important;opacity:1!important}.scroll-effect-container{--font-level:2}.scroll-effect-section,.scroll-effect-header{min-height:0!important}.scroll-effect-list{display:none}.scroll-effect-sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style></noscript>
+    <noscript>
+        <style>
+            #preloader {
+                display: none !important
+            }
+
+            .l-main,
+            .home-img {
+                visibility: visible !important;
+                opacity: 1 !important
+            }
+
+            .scroll-effect-container {
+                --font-level: 2
+            }
+
+            .scroll-effect-section,
+            .scroll-effect-header {
+                min-height: 0 !important
+            }
+
+            .scroll-effect-list {
+                display: none
+            }
+
+            .scroll-effect-sr-only {
+                position: static !important;
+                width: auto !important;
+                height: auto !important;
+                clip: auto !important
+            }
+        </style>
+    </noscript>
     <!-- Лоадер -->
     <!-- Preloader -->
     <div id="preloader">
@@ -130,7 +165,8 @@
 
                 <button class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark theme"
                     title="Switch theme"><img src="assets/porcelain-switch.svg" alt="" width="84" height="43"></button>
-                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-menu" aria-expanded="false">
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation"
+                    aria-controls="nav-menu" aria-expanded="false">
                     <i class='bx bx-menu' aria-hidden="true"></i>
                 </button>
 
@@ -139,38 +175,53 @@
 
         <main class="l-main">
             <section class="home bd-grid" id="home" tabindex="-1">
-                <div class="home-data"><div class="hero-depth-data">
+                <div class="home-data">
+                    <div class="hero-depth-data">
                         <p class="hero-eyebrow">AVG DEV <span>MOBILE APP DEVELOPMENT</span></p>
-                        <h1 class="home-title"><span class="sr-only">Mobile app development. </span>Your App.<br>Your Brand.<br><span class="hero-gradient">Launched.</span>
+                        <h1 class="home-title"><span class="sr-only">Mobile app development. </span>Your App.<br>Your
+                            Brand.<br><span class="hero-gradient">Launched.</span>
                         </h1>
                         <p class="hero-description">Get a custom mobile app for your business — without hiring a
                             full-time developer. Fast. Reliable. Yours.</p>
                         <div class="hero-actions">
                             <a href="#work" class="button hero-cta">
-                                <svg class="hero-cta-frame" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                                    <defs><linearGradient id="hero-cta-projects" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0"/><stop offset=".5"/><stop offset="1"/>
-                                    </linearGradient></defs>
-                                    <rect x="1" y="1" width="238" height="58" rx="8" pathLength="100" stroke="url(#hero-cta-projects)"/>
+                                <svg class="hero-cta-frame" viewBox="0 0 240 60" preserveAspectRatio="none"
+                                    aria-hidden="true" focusable="false">
+                                    <defs>
+                                        <linearGradient id="hero-cta-projects" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0" />
+                                            <stop offset=".5" />
+                                            <stop offset="1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="1" y="1" width="238" height="58" rx="8" pathLength="100"
+                                        stroke="url(#hero-cta-projects)" />
                                 </svg>
                                 <span class="hero-cta-label">See what we build</span>
                             </a>
-                            <a href="https://www.facebook.com/pl.avgust/" class="hero-secondary hero-cta">
-                                <svg class="hero-cta-frame" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                                    <defs><linearGradient id="hero-cta-contact" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0"/><stop offset=".5"/><stop offset="1"/>
-                                    </linearGradient></defs>
-                                    <rect x="1" y="1" width="238" height="58" rx="8" pathLength="100" stroke="url(#hero-cta-contact)"/>
-                                </svg>
-                                <span class="hero-cta-label">Start your project</span>
-                            </a>
+                                <a href="https://www.instagram.com/pavel.avg/" class="hero-secondary hero-cta">
+                                    <svg class="hero-cta-frame" viewBox="0 0 240 60" preserveAspectRatio="none"
+                                        aria-hidden="true" focusable="false">
+                                        <defs>
+                                            <linearGradient id="hero-cta-contact" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0" />
+                                                <stop offset=".5" />
+                                                <stop offset="1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect x="1" y="1" width="238" height="58" rx="8" pathLength="100"
+                                            stroke="url(#hero-cta-contact)" />
+                                    </svg>
+                                    <span class="hero-cta-label">Start your project</span>
+                                </a>
                         </div>
                         <div class="hero-stack"><span>React Native</span><span>TypeScript</span><span>iOS &amp;
                                 Android</span><span>AI-powered</span></div>
-                </div>
+                    </div>
 
                 </div>
-                <div class="hero-art" aria-label="A three-dimensional planet with rotating orbital rings and satellites" role="img">
+                <div class="hero-art" aria-label="A three-dimensional planet with rotating orbital rings and satellites"
+                    role="img">
                     <div class="hero-planet-stage">
                         <canvas class="hero-planet-canvas" aria-hidden="true"></canvas>
                         <div class="hero-planet-fallback" aria-hidden="true"></div>
@@ -178,14 +229,14 @@
                     <p class="hero-planet-caption">YOUR IDEA. OUR CODE. REAL RESULTS.</p>
                 </div>
 
-                        <div class="home-social">
-                            <a href="https://www.linkedin.com/in/pavel-avgust/" class="home-social-icon" aria-label="LinkedIn"><i
-                                    class='bx bxl-linkedin'></i></a>
-                            <a href="https://www.instagram.com/pavel.avg/" class="home-social-icon" aria-label="Instagram"><i
-                                    class='bx bxl-instagram'></i></a>
-                            <a href="https://github.com/avg-st" class="home-social-icon" aria-label="GitHub"><i
-                                    class='bx bxl-github'></i></a>
-                        </div>
+                <div class="home-social">
+                    <a href="https://www.linkedin.com/in/pavel-avgust/" class="home-social-icon"
+                        aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                    <a href="https://www.instagram.com/pavel.avg/" class="home-social-icon" aria-label="Instagram"><i
+                            class='bx bxl-instagram'></i></a>
+                    <a href="https://github.com/avg-st" class="home-social-icon" aria-label="GitHub"><i
+                            class='bx bxl-github'></i></a>
+                </div>
 
 
             </section>
@@ -205,8 +256,10 @@
                     <div>
                         <h3 class="about-subtitle">Pavel Avgust — Mobile App Developer</h3>
                         <p class="about-text">I am Pavel Avgust, the developer behind AVG Dev. I build mobile apps for
-                            entrepreneurs and businesses, using React Native and TypeScript for iOS and Android. My services include UI/UX design,
-                            backend and API integration, AI features, and help with App Store and Google Play publishing.
+                            entrepreneurs and businesses, using React Native and TypeScript for iOS and Android. My
+                            services include UI/UX design,
+                            backend and API integration, AI features, and help with App Store and Google Play
+                            publishing.
                             Explore the mobile interfaces in my portfolio and contact me to discuss your app's goals,
                             required features, budget, and timeline.</p>
                     </div>
@@ -232,82 +285,46 @@
                             codebases, no double the cost. From beautiful UI to real-time data, push notifications,
                             and AI-powered features, your app will stand out and convert.</p>
 
-                        <div class="skills-data">
+                        <div class="skills-data" data-effect="stars">
                             <div class="skills-names">
                                 <i class='bx bxl-javascript skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Cross-platform iOS &amp; Android App</span>
                             </div>
-
-                            <div>
-                                <span class="skills-percentage">95%</span>
-                            </div>
-
-                            <div class="skills-bar skills-html"></div>
                         </div>
 
-                        <div class="skills-data">
+                        <div class="skills-data" data-effect="fire">
                             <div class="skills-names">
                                 <i class='bx bxl-react skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Custom UI / UX Design &amp; Interface</span>
                             </div>
-
-                            <div>
-                                <span class="skills-percentage">92%</span>
-                            </div>
-
-                            <div class="skills-bar skills-css"></div>
                         </div>
 
-                        <div class="skills-data">
+                        <div class="skills-data" data-effect="water">
                             <div class="skills-names">
                                 <i class='bx bxl-html5 skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Backend &amp; API Integration</span>
                             </div>
-
-                            <div>
-                                <span class="skills-percentage">90%</span>
-                            </div>
-
-                            <div class="skills-bar skills-js"></div>
                         </div>
 
-                        <div class="skills-data">
+                        <div class="skills-data" data-effect="electric">
                             <div class="skills-names">
                                 <i class='bx bxl-vuejs skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">Admin Panel &amp; CRM Dashboard</span>
                             </div>
-
-                            <div>
-                                <span class="skills-percentage">88%</span>
-                            </div>
-
-                            <div class="skills-bar skills-ux"></div>
                         </div>
 
-                        <div class="skills-data">
+                        <div class="skills-data" data-effect="frost">
                             <div class="skills-names">
                                 <i class='bx bxs-terminal skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">App Store &amp; Play Market Publishing</span>
                             </div>
-
-                            <div>
-                                <span class="skills-percentage">85%</span>
-                            </div>
-
-                            <div class="skills-bar skills-tools"></div>
                         </div>
 
-                        <div class="skills-data">
+                        <div class="skills-data" data-effect="web">
                             <div class="skills-names">
                                 <i class='bx bx-bot skills-icon' aria-hidden="true"></i>
                                 <span class="skills-name">AI Features &amp; Smart Automation</span>
                             </div>
-
-                            <div>
-                                <span class="skills-percentage">80%</span>
-                            </div>
-
-                            <div class="skills-bar skills-ai"></div>
                         </div>
                     </div>
 
@@ -321,319 +338,328 @@
                 <h2 class="section-title">Apps &amp; Solutions</h2>
 
 
-                    <section class="project-showcase" aria-label="Selected mobile app projects">
-                        <div class="project-grid">
-                            <button class="project-filter-card" type="button" aria-label="View Bike Shopping App"
-                                aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img src="assets/projects/thumbs/bike-transparent.png" data-preview-src="assets/projects/bike-transparent.png" width="1100" height="733" decoding="async"
-                                        alt="" loading="lazy"></div>
-                                <div class="project-filter-content">
-                                    <p class="project-filter-category">Mobile commerce</p>
-                                    <h3 class="project-filter-heading">Bike Shopping App</h3>
-                                </div>
-                            </button>
-                            <button class="project-filter-card" type="button" aria-label="View Aspen Travel App"
-                                aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img src="assets/projects/thumbs/aspen-travel.png" data-preview-src="assets/projects/aspen-travel.png" width="1100" height="810" decoding="async" alt=""
-                                        loading="lazy"></div>
-                                <div class="project-filter-content">
-                                    <p class="project-filter-category">Travel &amp; discovery</p>
-                                    <h3 class="project-filter-heading">Aspen Travel App</h3>
-                                </div>
-                            </button>
-                            <button class="project-filter-card" type="button" aria-label="View Weather App"
-                                aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img
-                                        src="assets/projects/thumbs/weather-app-transparent.png" data-preview-src="assets/projects/weather-app-transparent.png" width="1100" height="825" decoding="async" alt="" loading="lazy"></div>
-                                <div class="project-filter-content">
-                                    <p class="project-filter-category">Weather &amp; forecasts</p>
-                                    <h3 class="project-filter-heading">Weather App</h3>
-                                </div>
-                            </button>
-                            <button class="project-filter-card" type="button" aria-label="View Task Management"
-                                aria-haspopup="dialog">
-                                <div class="project-filter-visual"><img src="assets/projects/thumbs/task-management.png" data-preview-src="assets/projects/task-management.png" width="1100" height="791" decoding="async" alt=""
-                                        loading="lazy"></div>
-                                <div class="project-filter-content">
-                                    <p class="project-filter-category">Productivity</p>
-                                    <h3 class="project-filter-heading">Task Management</h3>
-                                </div>
-                            </button>
-                        </div>
-                    </section>
-
-                    <section class="pedestal-showcase" id="models" aria-label="Interactive 3D model pedestal">
-                        <div class="pedestal-shell">
-                            <aside class="pedestal-panel" aria-label="3D models list">
-                                <div class="pedestal-panel-header">
-                                    <p class="pedestal-panel-eyebrow">3D Collection</p>
-                                    <span class="pedestal-count">4</span>
-                                </div>
-                                <ul class="pedestal-list"></ul>
-                            </aside>
-
-                            <div class="pedestal-panel pedestal-stage">
-                                <canvas class="pedestal-canvas" tabindex="0" role="img" aria-describedby="model-keyboard-help" aria-label="Interactive 3D pedestal viewport"></canvas>
-                                <p id="model-keyboard-help" class="sr-only">Use arrow keys to rotate, plus and minus to zoom.</p>
-                                <div class="pedestal-stage-top">
-                                    <span class="pedestal-hint"><i class='bx bx-move' aria-hidden="true"></i> Drag to rotate · Scroll to
-                                        zoom</span>
-                                    <div class="pedestal-controls">
-                                        <button class="pedestal-control-btn is-active" type="button"
-                                            data-pedestal-action="autorotate" aria-pressed="true"
-                                            aria-label="Toggle auto-rotation">
-                                            <i class='bx bx-revision' aria-hidden="true"></i> Auto
-                                        </button>
-                                        <button class="pedestal-control-btn" type="button" data-pedestal-action="reset"
-                                            aria-label="Reset camera view">
-                                            <i class='bx bx-reset' aria-hidden="true"></i> Reset
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="pedestal-loader" role="status" aria-live="polite">Loading 3D model…</div>
+                <section class="project-showcase" aria-label="Selected mobile app projects">
+                    <div class="project-grid">
+                        <button class="project-filter-card" type="button" aria-label="View Bike Shopping App"
+                            aria-haspopup="dialog">
+                            <div class="project-filter-visual"><img src="assets/projects/thumbs/bike-transparent.png"
+                                    data-preview-src="assets/projects/bike-transparent.png" width="1100" height="733"
+                                    decoding="async" alt="" loading="lazy"></div>
+                            <div class="project-filter-content">
+                                <p class="project-filter-category">Mobile commerce</p>
+                                <h3 class="project-filter-heading">Bike Shopping App</h3>
                             </div>
-
-                            <aside class="pedestal-panel pedestal-info" aria-label="Selected model details">
-                                <div class="pedestal-panel-header">
-                                    <p class="pedestal-panel-eyebrow">Model Info</p>
-                                </div>
-                                <div class="pedestal-info-body">
-                                    <span class="pedestal-info-category"></span>
-                                    <h3 class="pedestal-info-title"></h3>
-                                    <p class="pedestal-info-desc"></p>
-                                    <div class="pedestal-specs"></div>
-                                    <div class="pedestal-tags"></div>
-                                </div>
-                            </aside>
-                        </div>
-                    </section>
-
-                    </section>
-                <section class="solutions-scene section" id="solutions" tabindex="-1">
-                    <h2 class="section-title">Development Solutions</h2>
-                    <div class="work-container">
-                        <div class="content2">
-                            <button id="prev" class="btn" type="button" aria-label="Previous projects">
-                                <i class='bx bxs-chevron-left' aria-hidden="true"></i>
-                            </button>
-                            <div class="con-cards">
-                                <div class="card2">
-                                    <div class="con-img">
-                                        <img src="1.webp" alt="">
-                                        <img class="blur" src="1.webp" alt="">
-                                    </div>
-                                    <div class="con-text">
-                                        <h3>
-                                            Lead Management App
-                                        </h3>
-                                        <p>
-                                            Your sales team stops losing leads. This app captures, tracks and routes
-                                            every
-                                            potential client automatically — synced with HubSpot and Salesforce in real
-                                            time.
-                                            Your managers always know who to call next and when.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="card2">
-                                    <div class="con-img">
-                                        <img src="2.webp" alt="">
-                                        <img class="blur" src="2.webp" alt="">
-                                    </div>
-                                    <div class="con-text">
-                                        <h3>
-                                            CRM Analytics Dashboard
-                                        </h3>
-                                        <p>
-                                            See your business performance at a glance. Interactive sales charts, deal
-                                            tracking, automated alerts, and PDF reports — all in one app. Make
-                                            data-driven
-                                            decisions without opening a spreadsheet.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="card2">
-                                    <div class="con-img">
-                                        <img src="3.webp" alt="">
-                                        <img class="blur" src="3.webp" alt="">
-                                    </div>
-                                    <div class="con-text">
-                                        <h3>
-                                            Content &amp; Marketing Platform
-                                        </h3>
-                                        <p>
-                                            Publish, schedule and analyze your content without an agency. AI-generated
-                                            posts,
-                                            social media scheduling, and campaign analytics — all from your phone. Cut
-                                            marketing costs and stay consistent across channels.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="card2">
-                                    <div class="con-img">
-                                        <img src="4.webp" alt="">
-                                        <img class="blur" src="4.webp" alt="">
-                                    </div>
-                                    <div class="con-text">
-                                        <h3>
-                                            Client Support App
-                                        </h3>
-                                        <p>
-                                            Your customers get answers fast — your team stays organized. Smart ticket
-                                            routing, real-time notifications, and feedback collection built in. Resolve
-                                            issues before they become complaints.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="card2">
-                                    <div class="con-img">
-                                        <img src="5.webp" alt="">
-                                        <img class="blur" src="5.webp" alt="">
-                                    </div>
-                                    <div class="con-text">
-                                        <h3>
-                                            AI Chat for Your Business
-                                        </h3>
-                                        <p>
-                                            A 24/7 AI assistant that answers questions, qualifies leads, and books
-                                            appointments — embedded directly in your app or website. Powered by ChatGPT.
-                                            Works while you sleep.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="card2">
-                                    <div class="con-img">
-                                        <img src="6.webp" alt="">
-                                        <img class="blur" src="6.webp" alt="">
-                                    </div>
-                                    <div class="con-text">
-                                        <h3>
-                                            Business Operations Dashboard
-                                        </h3>
-                                        <p>
-                                            One screen to run your whole operation. KPI monitoring, role-based access
-                                            for
-                                            your team, automated workflows, and exportable reports. Clients who use it
-                                            report
-                                            40% faster decision-making.
-                                        </p>
-                                    </div>
-                                </div>
+                        </button>
+                        <button class="project-filter-card" type="button" aria-label="View Aspen Travel App"
+                            aria-haspopup="dialog">
+                            <div class="project-filter-visual"><img src="assets/projects/thumbs/aspen-travel.png"
+                                    data-preview-src="assets/projects/aspen-travel.png" width="1100" height="810"
+                                    decoding="async" alt="" loading="lazy"></div>
+                            <div class="project-filter-content">
+                                <p class="project-filter-category">Travel &amp; discovery</p>
+                                <h3 class="project-filter-heading">Aspen Travel App</h3>
                             </div>
-                            <button id="next" class="btn" type="button" aria-label="Next projects">
-                                <i class='bx bxs-chevron-right' aria-hidden="true"></i>
-                            </button>
-                        </div>
+                        </button>
+                        <button class="project-filter-card" type="button" aria-label="View Weather App"
+                            aria-haspopup="dialog">
+                            <div class="project-filter-visual"><img
+                                    src="assets/projects/thumbs/weather-app-transparent.png"
+                                    data-preview-src="assets/projects/weather-app-transparent.png" width="1100"
+                                    height="825" decoding="async" alt="" loading="lazy"></div>
+                            <div class="project-filter-content">
+                                <p class="project-filter-category">Weather &amp; forecasts</p>
+                                <h3 class="project-filter-heading">Weather App</h3>
+                            </div>
+                        </button>
+                        <button class="project-filter-card" type="button" aria-label="View Task Management"
+                            aria-haspopup="dialog">
+                            <div class="project-filter-visual"><img src="assets/projects/thumbs/task-management.png"
+                                    data-preview-src="assets/projects/task-management.png" width="1100" height="791"
+                                    decoding="async" alt="" loading="lazy"></div>
+                            <div class="project-filter-content">
+                                <p class="project-filter-category">Productivity</p>
+                                <h3 class="project-filter-heading">Task Management</h3>
+                            </div>
+                        </button>
                     </div>
                 </section>
 
-                <section class="contact section" id="contact" tabindex="-1">
-                    <!-- FAQ SECTION -->
-                    <section class="faq-container">
-                        <h2 class="section-title">Frequently Asked Questions</h2>
+                <section class="pedestal-showcase" id="models" aria-label="Interactive 3D model pedestal">
+                    <div class="pedestal-shell">
+                        <aside class="pedestal-panel" aria-label="3D models list">
+                            <div class="pedestal-panel-header">
+                                <p class="pedestal-panel-eyebrow">3D Collection</p>
+                                <span class="pedestal-count">4</span>
+                            </div>
+                            <ul class="pedestal-list"></ul>
+                        </aside>
 
-                        <!-- Скрытые SVG-символы -->
-                        <div style="visibility: hidden; position: absolute; width: 0; height: 0;">
-                            <svg xmlns="http://www.w3.org/2000/svg">
-                                <symbol viewBox="0 0 24 24" id="expand-more">
-                                    <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-                                    <path d="M0 0h24v24H0z" fill="none" />
-                                </symbol>
-                                <symbol viewBox="0 0 24 24" id="close">
-                                    <path
-                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-                                    <path d="M0 0h24v24H0z" fill="none" />
-                                </symbol>
-                            </svg>
+                        <div class="pedestal-panel pedestal-stage">
+                            <canvas class="pedestal-canvas" tabindex="0" role="img"
+                                aria-describedby="model-keyboard-help"
+                                aria-label="Interactive 3D pedestal viewport"></canvas>
+                            <p id="model-keyboard-help" class="sr-only">Use arrow keys to rotate, plus and minus to
+                                zoom.</p>
+                            <div class="pedestal-stage-top">
+                                <span class="pedestal-hint"><i class='bx bx-move' aria-hidden="true"></i> Drag to rotate
+                                    · Scroll to
+                                    zoom</span>
+                                <div class="pedestal-controls">
+                                    <button class="pedestal-control-btn is-active" type="button"
+                                        data-pedestal-action="autorotate" aria-pressed="true"
+                                        aria-label="Toggle auto-rotation">
+                                        <i class='bx bx-revision' aria-hidden="true"></i> Auto
+                                    </button>
+                                    <button class="pedestal-control-btn" type="button" data-pedestal-action="reset"
+                                        aria-label="Reset camera view">
+                                        <i class='bx bx-reset' aria-hidden="true"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="pedestal-loader" role="status" aria-live="polite">Loading 3D model…</div>
                         </div>
 
-                        <!-- FAQ Items -->
-                        <details class="faq-item" open>
-                            <summary class="faq-summary">
-                                How much does a mobile app cost?
-                                <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
-                                    <use xlink:href="#expand-more" />
-                                </svg>
-                                <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
-                                    <use xlink:href="#close" />
-                                </svg>
-                            </summary>
-                            <p class="faq-text">The cost depends on the scope, features, and complexity of your app. A
-                                focused MVP with core functionality typically starts at a fraction of what hiring a
-                                full-time developer costs for a year. After a free consultation I'll give you a clear
-                                quote — no vague estimates, no surprise invoices. You'll know the price before we start.
-                            </p>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-summary">
-                                How long does it take to build an app?
-                                <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
-                                    <use xlink:href="#expand-more" />
-                                </svg>
-                                <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
-                                    <use xlink:href="#close" />
-                                </svg>
-                            </summary>
-                            <p class="faq-text">Most projects are delivered in 4 to 8 weeks. A focused MVP can be ready
-                                even faster. The timeline depends on scope — the clearer your requirements, the faster
-                                we move. I'll give you a realistic schedule upfront and stick to it. No endless delays,
-                                no moving goalposts.</p>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-summary">
-                                Do I need to prepare technical specs?
-                                <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
-                                    <use xlink:href="#expand-more" />
-                                </svg>
-                                <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
-                                    <use xlink:href="#close" />
-                                </svg>
-                            </summary>
-                            <p class="faq-text">Not at all. You just need an idea and a problem you want to solve for
-                                your
-                                customers. I'll ask the right questions, help shape the product vision, and translate
-                                your
-                                business goals into a concrete app plan. No tech knowledge required on your side —
-                                that's exactly what you're hiring me for.</p>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-summary">
-                                What if I need changes or new features after launch?
-                                <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
-                                    <use xlink:href="#expand-more" />
-                                </svg>
-                                <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
-                                    <use xlink:href="#close" />
-                                </svg>
-                            </summary>
-                            <p class="faq-text">Apps evolve as your business grows — that's completely normal. I offer
-                                ongoing support and development packages so you can add features, fix issues, or update
-                                the app as needed. You won't be left with a product you can't update. Everything is
-                                built
-                                to be maintainable and extendable from day one.</p>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-summary">
-                                How do we start working together?
-                                <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
-                                    <use xlink:href="#expand-more" />
-                                </svg>
-                                <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
-                                    <use xlink:href="#close" />
-                                </svg>
-                            </summary>
-                            <p class="faq-text">Click "Start your project" to open my Facebook profile, or contact me
-                                through LinkedIn. Describe the problem your app should solve, who will use it, and the
-                                features you need. Share your target platforms, budget, and desired timeline so we can
-                                discuss the scope and next steps.</p>
-                        </details>
-
-                    </section>
+                        <aside class="pedestal-panel pedestal-info" aria-label="Selected model details">
+                            <div class="pedestal-panel-header">
+                                <p class="pedestal-panel-eyebrow">Model Info</p>
+                            </div>
+                            <div class="pedestal-info-body">
+                                <span class="pedestal-info-category"></span>
+                                <h3 class="pedestal-info-title"></h3>
+                                <p class="pedestal-info-desc"></p>
+                                <div class="pedestal-specs"></div>
+                                <div class="pedestal-tags"></div>
+                            </div>
+                        </aside>
+                    </div>
                 </section>
+
+            </section>
+            <section class="solutions-scene section" id="solutions" tabindex="-1">
+                <h2 class="section-title">Development Solutions</h2>
+                <div class="work-container">
+                    <div class="content2">
+                        <button id="prev" class="btn" type="button" aria-label="Previous projects">
+                            <i class='bx bxs-chevron-left' aria-hidden="true"></i>
+                        </button>
+                        <div class="con-cards">
+                            <div class="card2">
+                                <div class="con-img">
+                                    <img src="1.webp" alt="">
+                                    <img class="blur" src="1.webp" alt="">
+                                </div>
+                                <div class="con-text">
+                                    <h3>
+                                        Lead Management App
+                                    </h3>
+                                    <p>
+                                        Your sales team stops losing leads. This app captures, tracks and routes
+                                        every
+                                        potential client automatically — synced with HubSpot and Salesforce in real
+                                        time.
+                                        Your managers always know who to call next and when.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card2">
+                                <div class="con-img">
+                                    <img src="2.webp" alt="">
+                                    <img class="blur" src="2.webp" alt="">
+                                </div>
+                                <div class="con-text">
+                                    <h3>
+                                        CRM Analytics Dashboard
+                                    </h3>
+                                    <p>
+                                        See your business performance at a glance. Interactive sales charts, deal
+                                        tracking, automated alerts, and PDF reports — all in one app. Make
+                                        data-driven
+                                        decisions without opening a spreadsheet.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card2">
+                                <div class="con-img">
+                                    <img src="3.webp" alt="">
+                                    <img class="blur" src="3.webp" alt="">
+                                </div>
+                                <div class="con-text">
+                                    <h3>
+                                        Content &amp; Marketing Platform
+                                    </h3>
+                                    <p>
+                                        Publish, schedule and analyze your content without an agency. AI-generated
+                                        posts,
+                                        social media scheduling, and campaign analytics — all from your phone. Cut
+                                        marketing costs and stay consistent across channels.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card2">
+                                <div class="con-img">
+                                    <img src="4.webp" alt="">
+                                    <img class="blur" src="4.webp" alt="">
+                                </div>
+                                <div class="con-text">
+                                    <h3>
+                                        Client Support App
+                                    </h3>
+                                    <p>
+                                        Your customers get answers fast — your team stays organized. Smart ticket
+                                        routing, real-time notifications, and feedback collection built in. Resolve
+                                        issues before they become complaints.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card2">
+                                <div class="con-img">
+                                    <img src="5.webp" alt="">
+                                    <img class="blur" src="5.webp" alt="">
+                                </div>
+                                <div class="con-text">
+                                    <h3>
+                                        AI Chat for Your Business
+                                    </h3>
+                                    <p>
+                                        A 24/7 AI assistant that answers questions, qualifies leads, and books
+                                        appointments — embedded directly in your app or website. Powered by ChatGPT.
+                                        Works while you sleep.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card2">
+                                <div class="con-img">
+                                    <img src="6.webp" alt="">
+                                    <img class="blur" src="6.webp" alt="">
+                                </div>
+                                <div class="con-text">
+                                    <h3>
+                                        Business Operations Dashboard
+                                    </h3>
+                                    <p>
+                                        One screen to run your whole operation. KPI monitoring, role-based access
+                                        for
+                                        your team, automated workflows, and exportable reports. Clients who use it
+                                        report
+                                        40% faster decision-making.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="next" class="btn" type="button" aria-label="Next projects">
+                            <i class='bx bxs-chevron-right' aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact section" id="contact" tabindex="-1">
+                <!-- FAQ SECTION -->
+                <section class="faq-container">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+
+                    <!-- Скрытые SVG-символы -->
+                    <div style="visibility: hidden; position: absolute; width: 0; height: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg">
+                            <symbol viewBox="0 0 24 24" id="expand-more">
+                                <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
+                                <path d="M0 0h24v24H0z" fill="none" />
+                            </symbol>
+                            <symbol viewBox="0 0 24 24" id="close">
+                                <path
+                                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                                <path d="M0 0h24v24H0z" fill="none" />
+                            </symbol>
+                        </svg>
+                    </div>
+
+                    <!-- FAQ Items -->
+                    <details class="faq-item" open>
+                        <summary class="faq-summary">
+                            How much does a mobile app cost?
+                            <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
+                                <use xlink:href="#expand-more" />
+                            </svg>
+                            <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
+                                <use xlink:href="#close" />
+                            </svg>
+                        </summary>
+                        <p class="faq-text">The cost depends on the scope, features, and complexity of your app. A
+                            focused MVP with core functionality typically starts at a fraction of what hiring a
+                            full-time developer costs for a year. After a free consultation I'll give you a clear
+                            quote — no vague estimates, no surprise invoices. You'll know the price before we start.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            How long does it take to build an app?
+                            <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
+                                <use xlink:href="#expand-more" />
+                            </svg>
+                            <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
+                                <use xlink:href="#close" />
+                            </svg>
+                        </summary>
+                        <p class="faq-text">Most projects are delivered in 4 to 8 weeks. A focused MVP can be ready
+                            even faster. The timeline depends on scope — the clearer your requirements, the faster
+                            we move. I'll give you a realistic schedule upfront and stick to it. No endless delays,
+                            no moving goalposts.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            Do I need to prepare technical specs?
+                            <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
+                                <use xlink:href="#expand-more" />
+                            </svg>
+                            <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
+                                <use xlink:href="#close" />
+                            </svg>
+                        </summary>
+                        <p class="faq-text">Not at all. You just need an idea and a problem you want to solve for
+                            your
+                            customers. I'll ask the right questions, help shape the product vision, and translate
+                            your
+                            business goals into a concrete app plan. No tech knowledge required on your side —
+                            that's exactly what you're hiring me for.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            What if I need changes or new features after launch?
+                            <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
+                                <use xlink:href="#expand-more" />
+                            </svg>
+                            <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
+                                <use xlink:href="#close" />
+                            </svg>
+                        </summary>
+                        <p class="faq-text">Apps evolve as your business grows — that's completely normal. I offer
+                            ongoing support and development packages so you can add features, fix issues, or update
+                            the app as needed. You won't be left with a product you can't update. Everything is
+                            built
+                            to be maintainable and extendable from day one.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            How do we start working together?
+                            <svg class="faq-icon faq-icon-expand" width="24" height="24" role="presentation">
+                                <use xlink:href="#expand-more" />
+                            </svg>
+                            <svg class="faq-icon faq-icon-close" width="24" height="24" role="presentation">
+                                <use xlink:href="#close" />
+                            </svg>
+                        </summary>
+                        <p class="faq-text">Click "Start your project" to open my Facebook profile, or contact me
+                            through LinkedIn. Describe the problem your app should solve, who will use it, and the
+                            features you need. Share your target platforms, budget, and desired timeline so we can
+                            discuss the scope and next steps.</p>
+                    </details>
+
+                </section>
+            </section>
         </main>
 
         <footer class="footer">

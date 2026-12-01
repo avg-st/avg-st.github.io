@@ -10,6 +10,47 @@ const makeI18n=require('../elements/i18n.js');
 const root=path.resolve(__dirname,'..');
 const translator=language=>makeI18n({navigator:{languages:[language]}},rows);
 
+test('arriving text grows monotonically and releases its scale layer at full size',()=>{
+  const code=fs.readFileSync(path.join(root,'elements/depth-scroll.js'),'utf8');
+  const flyUnit=vm.runInNewContext(code.slice(code.indexOf('  const clamp'),code.indexOf('  function render'))+'\nflyUnit;', {innerWidth:1440,innerHeight:1000});
+  const unit={element:{style:{}},left:80,top:200,width:500,height:160};
+  let previous=0;
+  for(let i=0;i<100;i++){
+    flyUnit(unit,i/100,0);
+    const scale=Number(unit.element.style.scale);
+    assert.ok(scale>=previous&&scale<1);previous=scale;
+  }
+  flyUnit(unit,1,0);
+  assert.equal(unit.element.style.scale,'none');
+  assert.equal(unit.element.style.translate,'none');
+  assert.equal(unit.element.style.visibility,'visible');
+  flyUnit(unit,.5,0);
+  assert.ok(Number(unit.element.style.scale)<1,'reverse travel must still animate');
+});
+
+test('rounding a section destination cannot leave its text enlarged by perspective',()=>{
+  for(const read of [0,40,1116.25,2232.5])for(const travel of [2857.6,3200,3456]){
+    for(const offset of [-.5,0,.25,.5,.99,1])assert.equal(motion.sceneExit(read+offset,read,travel),0);
+    assert.ok(motion.sceneExit(read+2,read,travel)>0);
+    assert.equal(motion.sceneExit(read+travel,read,travel),1);
+  }
+});
+
+test('labels release their 3D layer after the pointer leaves',()=>{
+  const listeners=new Map(),frames=new Map(),classes=new Set(),properties=new Map();let id=0,now=0;
+  const tag={classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)},style:{setProperty:(k,v)=>properties.set(k,v),removeProperty:k=>properties.delete(k)},addEventListener:(k,v)=>listeners.set(k,v),getBoundingClientRect:()=>({left:0,top:0,width:120,height:40})};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'elements/hero-tags.js'),'utf8'),{
+    document:{documentElement:{classList:{contains:()=>false}},querySelectorAll:()=>[tag]},
+    window:{PortfolioMotion:motion,addEventListener(){}},matchMedia:()=>({matches:false,addEventListener(){}}),
+    requestAnimationFrame:fn=>{frames.set(++id,fn);return id;}
+  });
+  const settle=()=>{for(let i=0;frames.size&&i<600;i++){now+=1000/60;const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn(now));}assert.equal(frames.size,0);};
+  listeners.get('pointermove')({pointerType:'mouse',clientX:100,clientY:5});settle();
+  assert.ok(classes.has('is-tilting'));assert.ok(properties.size);
+  listeners.get('pointerleave')();settle();
+  assert.equal(classes.has('is-tilting'),false);assert.equal(properties.size,0);
+});
+
 test('Home scroll hint waits for idle, hides on scroll and appears only once',()=>{
   let now=0,id=0;const timers=new Map(),listeners=new Map();
   const classes=()=>{const values=new Set();return {add:value=>values.add(value),remove:value=>values.delete(value),contains:value=>values.has(value)};};

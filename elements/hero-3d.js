@@ -1,7 +1,7 @@
 (() => {
   if(document.documentElement.classList.contains('reading-mode'))return;
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (min-width:769px)');
-  for (const [selector, strength] of [['.home', 2.5], ['.l-header', 1]]) {
+  for (const [selector, strength] of [['.home', 2.5]]) {
     const surface = document.querySelector(selector);
     if (!surface) continue;
     let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0;
